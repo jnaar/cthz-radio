@@ -9,24 +9,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:#ff4f3a;--ink:#170605;--card:#ffffff;--cink:#170605;--mute:#6b4a46;--line:#170605;--btn:#170605;--btnink:#ffffff;--bad:#c4160a;--hl:#ffd93b;--warn:#8a5a00;--track:#f1e3e0}
-@media(prefers-color-scheme:dark){:root{--bg:#1a0807;--ink:#fff1ec;--card:#2b0f0c;--cink:#fff1ec;--mute:#d9b3ab;--line:#ffb3a6;--btn:#ffd93b;--btnink:#170605;--bad:#ff8a7a;--warn:#ffd93b;--track:#43201c}}
+:root{color-scheme:light dark;--bg:#ff4f3a;--ink:#170605;--card:#ffffff;--cink:#170605;--mute:#6b4a46;--line:#170605;--btn:#170605;--btnink:#ffffff;--bad:#c4160a;--hl:#ffd93b;--warn:#8a5a00;--track:#f1e3e0;--mark:rgba(255,217,59,.85);--soft:#fff4e8}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0807;--ink:#fff1ec;--card:#2b0f0c;--cink:#fff1ec;--mute:#d9b3ab;--line:#ffb3a6;--btn:#ffd93b;--btnink:#170605;--bad:#ff8a7a;--warn:#ffd93b;--track:#43201c;--mark:rgba(255,217,59,.38);--soft:#3a1712}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.band{padding:clamp(18px,4vw,48px) max(5vw,14px) 40px;max-width:760px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(18px,4vw,48px) max(5vw,14px) 60px;max-width:760px;margin:0 auto}
 h1{font:400 clamp(36px,9vw,56px)/1.02 "Bagel Fat One",system-ui,sans-serif;margin:0 0 6px}
 .sub{margin:0 0 18px;font-weight:600}
 .net{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.18);color:var(--ink);margin-bottom:12px}
-.net.on{background:var(--hl);color:#170605}
-.net.off{background:#170605;color:#fff}
+.net.on{background:var(--hl);color:#170605}.net.off{background:#170605;color:#fff}
+#rb{position:absolute;top:10px;right:10px;z-index:20;display:none;align-items:center;gap:6px;background:#170605;color:#fff;border-radius:12px;padding:6px 8px 6px 12px;font-weight:700;font-size:14px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#rb.on{display:flex}body.inroom .band{padding-top:62px}#rb b{font:400 20px/1 "Bagel Fat One",system-ui;letter-spacing:.08em;color:var(--hl)}
+#rb button{min-height:32px;padding:2px 10px;font-size:13px;border-radius:8px;border:1.5px solid #fff;color:#fff}
+.card{background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 14px 0 rgba(0,0,0,.22),0 30px 60px rgba(0,0,0,.18)}
 .card.enter{animation:enter .28s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-button{transition:transform .08s}button:active:not(:disabled){transform:scale(.96)}
-.card{background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 14px 0 rgba(0,0,0,.22),0 30px 60px rgba(0,0,0,.18)}
 .card h2{font:400 clamp(26px,6vw,34px)/1.08 "Bagel Fat One",system-ui,sans-serif;margin:0 0 14px}
 .card p{margin:0 0 14px}
 .mute{color:var(--mute);font-size:15px}
-button{font:700 17px "DM Sans",system-ui,sans-serif;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--cink);cursor:pointer}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 18px}
+button{font:700 17px "DM Sans",system-ui,sans-serif;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--cink);cursor:pointer;transition:transform .08s}
+button:active:not(:disabled){transform:scale(.96)}
 button.go{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
@@ -35,17 +38,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-off
 .stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0 4px}
 .stories button{text-align:left;min-height:52px;font-size:16px}
 .stories button[aria-pressed=true]{background:var(--hl);color:#170605;border-color:var(--hl)}
-.stories button.used{opacity:.55}
+.stories button.used{opacity:.5}
 label{display:block;font-weight:700;font-size:16px;letter-spacing:.02em}
 .hint{display:block;font-weight:400;color:var(--mute);font-size:14px;letter-spacing:0;margin-top:2px}
 input[type=text]{width:100%;font:600 20px "DM Sans",system-ui,sans-serif;padding:10px 2px;border:0;border-bottom:3px solid var(--line);background:transparent;color:var(--cink);margin:6px 0 0;border-radius:0}
 input.code{font:400 36px "Bagel Fat One",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.blank{margin:0 0 22px}
+.blank{margin:0 0 26px}
 .big input[type=text]{font-size:28px}
-.msg{font-size:14px;font-weight:700;margin-top:6px;min-height:0}
+.msg{font-size:14px;font-weight:700;margin-top:6px}
 .msg.err{color:var(--bad)}.msg.warn{color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{min-height:38px;padding:4px 12px;font-size:15px;border-radius:999px}
+.chips button{min-height:36px;padding:4px 12px;font-size:15px;border-radius:999px;border-width:1.5px}
+.idea{min-height:32px;padding:2px 12px;font-size:14px;border-radius:999px;border-width:1.5px;margin-top:8px}
+.bank{display:none;background:var(--soft);border-radius:14px;padding:10px;margin-top:8px}
+.bank.open{display:block;animation:enter .2s ease-out}
 .prog{height:10px;border-radius:9px;background:var(--track);overflow:hidden;margin:4px 0 18px}
 .prog i{display:block;height:100%;background:var(--hl);transition:width .3s}
 ul.ppl{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -54,21 +60,24 @@ ul.ppl li.done{background:var(--hl);color:#170605;border-color:var(--hl)}
 ul.ppl li.out{opacity:.4;text-decoration:line-through}
 ul.ppl li button{all:unset;cursor:pointer}
 .bigcode{font:400 clamp(54px,16vw,84px)/1 "Bagel Fat One",system-ui,sans-serif;letter-spacing:.12em;margin:0 0 6px}
-.story{font-size:clamp(19px,4.4vw,23px);line-height:1.75;white-space:pre-line}
-.story mark{background:var(--hl);color:#170605;padding:1px 6px;border-radius:6px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline-block;line-height:1.35}
-.story mark small{display:block;font-size:10px;font-weight:600;opacity:.65;line-height:1;margin-top:1px}
-.story.anim mark{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(0) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.story{font-size:clamp(18px,4.3vw,21px);line-height:1.75;white-space:pre-line}
+.story mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;font-weight:700;padding:0 1px}
+.story sup{display:none;font-size:11px;font-weight:600;color:var(--mute);margin-left:2px}
+.story.who sup{display:inline}
+.story.anim mark{animation:fade .5s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.reader{background:var(--hl);color:#170605;border-radius:16px;padding:12px 16px;margin:0 0 18px;font-weight:700}
+.reader b{display:block;font:400 clamp(26px,7vw,36px)/1.1 "Bagel Fat One",system-ui}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hl);color:#170605;margin-bottom:10px}
+.warnbox{background:var(--hl);color:#170605;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 14px}
 .timer{position:sticky;top:8px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--btn);color:var(--btnink);border-radius:14px;padding:8px 14px;margin:0 0 16px;font-weight:700}
 .timer b{font:400 30px/1 "Bagel Fat One",system-ui;font-variant-numeric:tabular-nums}
 .timer.low{background:#c4160a;color:#fff;animation:throb 1s ease-in-out infinite}
 @keyframes throb{50%{transform:scale(1.03)}}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hl);color:#170605;margin-bottom:10px}
-.warnbox{background:var(--hl);color:#170605;border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 14px}
 #ov{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;z-index:9;text-align:center;padding:20px}
 #ov.on{display:grid}
 .deck{position:relative;width:150px;height:190px;margin:0 auto 34px}
-.deck span{position:absolute;inset:0;background:#fff;border-radius:16px;box-shadow:0 8px 0 rgba(0,0,0,.25);display:grid;place-items:center;font:400 46px "Bagel Fat One",system-ui;color:#ff4f3a}
+.deck span{position:absolute;inset:0;background:#fff;border-radius:16px;box-shadow:0 8px 0 rgba(0,0,0,.25);display:grid;place-items:center;font:400 46px "Bagel Fat One",system-ui;color:#ff4f3a;will-change:transform}
 .deck span:nth-child(1){animation:sh1 1.1s ease-in-out infinite}
 .deck span:nth-child(2){animation:sh2 1.1s ease-in-out infinite;background:var(--hl);color:#170605}
 .deck span:nth-child(3){animation:sh3 1.1s ease-in-out infinite}
@@ -78,14 +87,15 @@ ul.ppl li button{all:unset;cursor:pointer}
 #ovt{font:400 clamp(26px,7vw,40px)/1.1 "Bagel Fat One",system-ui;color:var(--ink);min-height:2.3em;max-width:16ch;margin:0 auto}
 .ovbar{width:min(320px,80vw);height:14px;border-radius:9px;background:rgba(0,0,0,.2);margin:18px auto 0;overflow:hidden}
 .ovbar i{display:block;height:100%;width:0;background:var(--hl)}
-#ov.on .ovbar i{animation:fill 4.2s linear forwards}
+#ov.on .ovbar i{animation:fill 4.8s linear forwards}
 @keyframes fill{to{width:100%}}
-.conf{position:fixed;top:-20px;will-change:transform;width:12px;height:18px;border-radius:3px;z-index:10;animation:fall linear forwards;pointer-events:none}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:10;animation:fall linear forwards;pointer-events:none;will-change:transform}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){.card.enter,.story.anim mark,.deck span,.timer.low{animation:none!important}.prog i{transition:none}}
+@media(prefers-reduced-motion:reduce){.card.enter,.story.anim mark,.deck span,.timer.low,.bank.open{animation:none!important}.prog i{transition:none}}
 </style>
 </head>
 <body>
+<div id="rb"><span>Room</span><b id="rbc"></b><button id="rbl" type="button">Leave</button></div>
 <div class="band">
   <h1>After Dark Madlibs</h1>
   <p class="sub">Fill the blanks. Don't peek. Read it out loud.</p>
@@ -104,114 +114,160 @@ ul.ppl li button{all:unset;cursor:pointer}
 @jspm/core/nodelibs/browser/buffer.js:
   (*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> *)
 */
-
 </script>
 <script>
 {
-const VERSION=6;
-addEventListener("error",()=>{const a=document.getElementById("app");if(a&&!document.getElementById("errnote")){const n=document.createElement("p");n.id="errnote";n.className="warnbox";n.textContent="Something glitched. If it keeps happening, open the file in Safari or Chrome instead of inside Discord or another app.";a.prepend(n)}});
-const PER=90;
+const VERSION=7,PER=90,MAX=10;
+addEventListener("error",()=>{const a=document.getElementById("app");if(a&&!document.getElementById("errnote")){const n=document.createElement("p");n.id="errnote";n.className="warnbox";n.textContent="Something glitched. If it keeps happening, open this in Safari or Chrome instead of inside Discord or another app.";a.prepend(n)}});
 const BROKER=(()=>{try{return new URLSearchParams(location.search).get("broker")||"wss://broker.hivemq.com:8884/mqtt"}catch(e){return "wss://broker.hivemq.com:8884/mqtt"}})();
+const B=s=>s.split(",").map(x=>x.trim());
 const TYPES={
- noun:["NOUN","A thing. Like toaster, landlord, couch"],
- nouns:["PLURAL NOUN","More than one thing. Like socks, exes, pickles"],
- adj:["ADJECTIVE","Describes a thing. Like sticky, haunted, moist"],
- verb:["VERB","Plain action word. Like lick, yeet, sob"],
- ing:["VERB ENDING IN -ING","Like twerking, crying, licking"],
- past:["VERB (PAST TENSE)","Already happened. Like moaned, burped, fell"],
- adv:["ADVERB","How you do it. Like aggressively, slowly, sensually"],
- body:["PART OF THE BODY","Like elbow, butt, left nipple"],
- bodyp:["PART OF THE BODY (PLURAL)","Like armpits, toes, cheeks"],
- name:["PERSON IN THE ROOM","First name of someone playing"],
- celeb:["CELEBRITY","Anyone famous. Like Drake, Gordon Ramsay"],
- place:["PLACE","Like Costco, a church, Mississauga"],
- num:["NUMBER","Any number. Bigger is funnier"],
- excl:["EXCLAMATION","Something you'd yell. Like oh hell no"],
- food:["FOOD","Like lasagna, a raw onion"],
- liquid:["LIQUID","Like ranch, sweat, Red Bull"],
- animal:["ANIMAL","Like raccoon, goose, horse"],
- color:["COLOR","Like red, beige, neon green"],
- clothing:["ARTICLE OF CLOTHING","Like thong, crocs, turtleneck"],
- silly:["SILLY WORD","Make one up. Like blorp, snickerdoodle"]
+ noun:["NOUN","One thing",B("toaster,couch,landlord,burrito,traffic cone,bidet,rotisserie chicken,lava lamp,fanny pack,kayak,waffle iron,trampoline,Roomba,bowling ball,garden hose,rubber duck,microwave,lawnmower,dildo,baguette,recliner,porta potty,shopping cart,tuba,mannequin,sex swing,hot tub,cactus,bean bag chair,wheelbarrow,leaf blower,butt plug,fax machine,karaoke machine,ceiling fan")],
+ nouns:["PLURAL NOUN","More than one thing",B("socks,exes,pickles,nipples,ferrets,hot dogs,fanny packs,tampons,condoms,crocs,mullets,dentures,raccoons,flip flops,meatballs,landlords,lawn gnomes,bananas,toenails,cucumbers,uncles,scratch tickets,eggplants,Hot Pockets,cheese strings,wet wipes,Timbits,sweatpants,kidneys,thongs,Furbies,butt plugs,fidget spinners")],
+ adj:["ADJECTIVE","A describing word",B("sticky,moist,haunted,crusty,horny,greasy,sweaty,feral,saggy,chunky,spicy,unhinged,damp,cursed,bougie,lumpy,juicy,ratchet,flaccid,demonic,toxic,crispy,squishy,musty,hairy,swollen,nasty,sexy,wobbly,bald,oily,delusional,sloppy,thicc,soggy,gassy")],
+ verb:["VERB","Plain action word, not ending in -ing or -ed",B("lick,yeet,sob,twerk,moan,sniff,spank,slurp,grind,tickle,fart,burp,motorboat,scream,wiggle,bite,cuddle,suck,nibble,poke,squeeze,smack,hump,chug,strip,fondle,honk,waddle,gargle,roast,dry hump,body slam")],
+ ing:["VERB ENDING IN -ING","An action ending in -ing",B("twerking,crying,licking,moaning,sweating,grinding,farting,screaming,humping,sniffing,gargling,waddling,spanking,slurping,vaping,flirting,burping,wrestling,chugging,stripping,honking,snoring,juggling,praying,panicking,nibbling,breakdancing,dry humping")],
+ past:["VERB, PAST TENSE","An action that already happened",B("moaned,burped,farted,twerked,sneezed,puked,sobbed,fainted,peed,screamed,humped,slurped,wiggled,exploded,choked,gagged,squealed,yeeted,fell,stripped,pooped,ovulated,sharted,proposed,meowed,breakdanced,threw up")],
+ adv:["ADVERB","How something is done, usually ends in -ly",B("aggressively,sensually,slowly,loudly,wetly,violently,seductively,awkwardly,angrily,desperately,gently,sloppily,passionately,sadly,suspiciously,horribly,proudly,quietly,moistly,drunkenly,dramatically,lovingly,firmly,nervously,sweatily,thirstily")],
+ body:["PART OF THE BODY","One body part",B("elbow,butt,left nipple,armpit,belly button,forehead,earlobe,kneecap,tongue,nostril,big toe,unibrow,thigh,neck,chin,back fat,buttcheek,pinky toe,lower back,bald spot,tummy,taint,ankle,booty,eyeball")],
+ bodyp:["PART OF THE BODY, PLURAL","More than one body part",B("armpits,toes,cheeks,nipples,buttcheeks,knees,elbows,nostrils,thighs,eyeballs,ears,kneecaps,ankles,earlobes,love handles,boobs,man boobs,fingers,shins,nipple hairs,eyebrows")],
+ name:["PERSON IN THE ROOM","Someone playing right now",[]],
+ celeb:["CELEBRITY","Anyone famous",B("Drake,Gordon Ramsay,Kim Kardashian,Danny DeVito,Oprah,The Rock,Snoop Dogg,Pitbull,Taylor Swift,Guy Fieri,Nicki Minaj,Pete Davidson,Keanu Reeves,Martha Stewart,Steve Harvey,Cardi B,Elon Musk,Dr. Phil,Bad Bunny,Justin Bieber,Doja Cat,MrBeast,Jeff Bezos,Lady Gaga,Kevin Hart,Rihanna,Celine Dion,Shrek,Sabrina Carpenter,Michael Buble")],
+ place:["PLACE","Anywhere",B("Costco,Mississauga,Walmart,a Tim Hortons,the DMV,a strip club,Canada's Wonderland,a Red Lobster,Niagara Falls,a funeral home,IKEA,Dollarama,a gas station bathroom,Shoppers Drug Mart,a Denny's,Chuck E. Cheese,a Swiss Chalet,the CN Tower,a frat house,Hooters,Ottawa,a McDonald's PlayPlace,the Eaton Centre,Brampton")],
+ num:["NUMBER","A number",B("3,7,12,45,69,100,420,1000,2,9,15,88,300,6,24,11,50,666,4,37")],
+ time:["TIME","A time of day, like 3:45 or 2am",B("3:45,2am,midnight,4:20,noon,11:11,5:30am,6:59,1am,9:15pm,3am,sunrise,10:47")],
+ money:["AMOUNT OF MONEY","Like $40 or 12 cents",B("$40,12 cents,$69,$3.50,a million dollars,$500,$1,$900,two Timbits,$17.42,$6,$250,a Canadian Tire dollar")],
+ excl:["EXCLAMATION","Something you'd yell",B("oh hell no,yeehaw,sheesh,holy moly,bro what,oh my god,yikes,absolutely not,hallelujah,lord have mercy,bingo,mamma mia,sweet baby Jesus,no way,ayo,help,cowabunga,deadass,good heavens,not again")],
+ food:["FOOD","Something you eat, like tacos or lasagna",B("lasagna,raw onions,sushi,Big Macs,mayo,pickles,mac and cheese,hot dogs,tacos,corn dogs,beef jerky,chicken nuggets,poutine,cottage cheese,sardines,Spam,burritos,meatloaf,Funyuns,cold pizza,Lunchables,bagels,peanut butter,butter chicken,shawarma,Kraft Dinner")],
+ liquid:["LIQUID","Something you could pour",B("ranch,sweat,Red Bull,gravy,olive oil,pickle juice,Fireball,Mountain Dew,tequila,soy sauce,Gatorade,lube,Pepto Bismol,hot sauce,maple syrup,baby oil,bathwater,Four Loko,chocolate milk,vinegar,toilet water,Hennessy,Buckley's,Crush soda")],
+ animal:["ANIMAL","Any animal",B("raccoon,goose,horse,ferret,possum,llama,pigeon,chihuahua,walrus,hamster,sloth,goat,platypus,squirrel,moose,emu,capybara,iguana,octopus,beaver,alpaca,pug,seagull,skunk,donkey")],
+ color:["COLOUR","Any colour",B("red,beige,neon green,hot pink,baby blue,piss yellow,mustard,lavender,teal,burgundy,camo,rainbow,see-through,glitter gold,crusty brown,lime")],
+ clothing:["ARTICLE OF CLOTHING","One thing you wear, not pants or socks",B("thong,fedora,turtleneck,onesie,fanny pack,jockstrap,crop top,sombrero,bathrobe,kilt,speedo,corset,tube top,durag,cowboy hat,tutu,bucket hat,bra,mankini,poncho,wedding dress,fur coat,tracksuit,Leafs jersey,Canada Goose jacket")],
+ silly:["SILLY WORD","Make one up",B("blorp,snickerdoodle,wigglebottom,skibidi,flapjack,Fluffernutter,gooch,shmoopy,zoinks,bingus,chungus,wonkytonk,dingleberry,noodle,sploot,gobbledygook,rizzler,boopsie,squanch")]
 };
 const STORIES=[
-{t:"Letter to My Landlord",x:"Dear [name],\n\nI am writing to let you know that the [noun] in my bathroom is [ing] again. Last night it made a [adj] noise and sprayed [liquid] all over my [bodyp]. I would fix it myself but I am [num] drinks in and my [noun] is still in the freezer.\n\nAlso the [adj] people upstairs have been [ing] every night until 4am. It sounds like a [animal] fighting a [noun]. Please deal with this [adv] or I will start paying rent in [nouns].\n\n[excl]!\nYour [adj] tenant"},
-{t:"My Dating Profile",x:"Hey. I'm [num] years old and I have a very [adj] [body]. I work at [place] but my real passion is [ing]. On weekends you can find me in a [color] [clothing] drinking [liquid] and yelling \"[excl]\" at [nouns].\n\nPeople say I look like [celeb:c] if [celeb:c] was [adj]. Swipe right if you like [food] and don't mind a little [noun] in the bed. No [nouns], no drama. Unless it's [adj] drama."},
-{t:"The Best Man Speech",x:"Hi everyone. If you don't know me, I'm the guy who [past] at the rehearsal dinner and woke up in a [noun]. I've known the groom since we were [num]. Back then he was a [adj] little weirdo who liked to [verb] [nouns] behind the [place] with his [adj] [animal].\n\nThen he met [name]. The first time I saw them together they were [ing] in the back of a [noun]. It was [adj].\n\nNow look at them. Married. Please raise your [nouns]. To the happy couple! May your [bodyp] never get tired. [excl]!"},
-{t:"Hangover Diary",x:"Day 1. Woke up on the floor of [place]. My [body] is [adj] and there is [liquid] in my shoe and a [noun] in my bra. Someone wrote \"[silly]\" on my forehead in [color] marker.\n\nI have [num] new followers and a text from [name] that just says \"[excl]\". I don't remember anything after the [food]. Apparently I tried to [verb] a [animal] and called [celeb] my [noun].\n\nI am [adv] never drinking again.\n\nDay 2. I am drinking again."},
-{t:"Couples Therapy",x:"Therapist: So what brings you two in today?\nMe: Last week I caught [name:p] [ing] with our [noun].\n[name:p]: It was ONE time. And it was [adj].\nTherapist: How did that make you feel?\nMe: [adj]. Also kind of [adj].\n[name:p]: You literally [past] in the [place] parking lot with [celeb] last Tuesday.\nTherapist: Okay. Look into each other's [bodyp] and say something nice.\nMe: Your [body] smells like [food] and [liquid].\n[name:p]: [excl]!\nTherapist: That'll be [num] dollars. Cash or [nouns]?"},
-{t:"Missing Pet",x:"MISSING!!\n\nOne [adj] [animal]. Answers to \"[silly]\". Last seen [ing] outside [place] around [num] am.\n\nHe was wearing a [color] [clothing] and nothing else. He is very friendly but will [verb] your [body] if you make eye contact. Do NOT give him [food] or [liquid] under any circumstances.\n\nIf found please call [name] or just yell \"[excl]\" really loud. Reward is [num] [nouns]. No questions asked."},
-{t:"One Star Review",x:"ONE STAR. Came here for my [num]th birthday with [name]. Our waiter was [adj] and kept [ing] at our table. I ordered the [food] and it showed up covered in [liquid].\n\nWhen I complained the chef came out, took off his [clothing] and [past] on my [noun]. My date yelled \"[excl]\" and left with [celeb]. There was a [animal] in the bathroom just [ing]. The [nouns] were [adj].\n\nWould not come back. Okay maybe for the [food]."},
-{t:"Group Chat Rules",x:"WELCOME TO THE CHAT. READ THE RULES.\n\n1. No [adj] [nouns] before noon.\n2. If you send a pic of your [body] you have to send one of [name:a]'s too.\n3. We do not talk about the [place] incident. Or the [animal].\n4. Voice notes over [num] minutes will be [past] on sight.\n5. [name:a] is never picking the restaurant again after the [food] thing.\n6. If anyone types \"[excl]\" everybody has to [verb] [adv].\n7. Nobody is allowed to [verb] with [celeb] again.\n8. Leaving the chat is [adj]. We will find you.\n\nAdmin: [celeb]"},
-{t:"The Job Interview",x:"Them: Tell me about yourself.\nMe: I'm a [adj] [noun] with [num] years of experience [ing].\nThem: What's your biggest weakness?\nMe: I [verb] too hard. Also [liquid]. Also my [body].\nThem: Why did you leave your last job?\nMe: My boss caught me [ing] in the [place:w] with [celeb].\nThem: Where do you see yourself in five years?\nMe: Naked. On a [animal]. In [place:w]. With [nouns].\nThem: Any questions for us?\nMe: Is the [noun] here [adj]?\nThem: You're hired. Can you start [adv]?\nMe: [excl]!"},
-{t:"The Massage",x:"I booked a [num] minute massage because my [body] has been [adj] for weeks. My massage therapist was named [name] and had very [adj] hands and a [color] mustache.\n\nShe told me to take off my [clothing] and lie face down on the [noun]. Then she rubbed [liquid] all over my [bodyp] and started [ing]. I heard a noise like a dying [animal]. It was me. Then I [past].\n\nI yelled \"[excl]!\" and she said \"relax, that's normal.\" I left a [num] dollar tip, my [nouns], and a one star review."},
-{t:"Bachelorette Weekend",x:"YOU'RE INVITED!!\n\nJoin us for [name:b]'s [adj] bachelorette weekend in [place:v]! Bring your [nouns], your [color] [clothing], and at least [num] bottles of [liquid].\n\nFriday we're [ing] at the club. Saturday is a [adj] boat party with a buffet of [food] and a stripper named [silly] who looks a lot like [celeb]. Sunday we [verb] [adv] and pretend none of it happened.\n\nWhat happens in [place:v] stays in [place:v]. Do NOT tell [name:b]'s mom. [excl]!"},
-{t:"The Morning After Texts",x:"them: hey\nme: hey\nthem: so about last night\nme: what about it\nthem: you [past] in my [noun] at like [num] am\nme: no i didn't\nthem: you did. you also called me \"[silly]\" and tried to [verb] my [animal] in front of [name]\nme: [excl]\nthem: and you left your [color] [clothing] here. it smells like [food]\nme: can you just throw it in the [place]\nthem: also your mom called. i told her you were [ing] with [celeb]\nme: why would you say that\nthem: it was [adj]. lowkey [adj]. u up tonight?"},
-{t:"Cancelling My Gym",x:"To whoever runs [place],\n\nPlease cancel my membership [adv]. In the [num] months I've been a member I have seen a man named [name] [ing] in the hot tub, a [animal] in the locker room, and a guy who sweats pure [liquid].\n\nLast week someone stole my [clothing] and left a [adj] [noun] in my locker. Your trainer told me my [body] was [adj] and that I need to [verb] harder.\n\nI have never felt so [adj]. Please refund me in [nouns] or [food]."},
-{t:"HR Complaint",x:"Hi HR,\n\nMy coworker [name:h] has been [ing] in the break room again. Yesterday they microwaved [food] with [liquid] on it and the whole floor smelled [adj] for [num] hours.\n\nThey also brought a [animal] in a [clothing] to the Monday meeting and told the CEO to [verb] their own [body]. When I said something, [name:h] called me a [adj] [noun] and threw [nouns] at me.\n\nI would like [num] days off and a written apology from [celeb].\n\nThanks\nP.S. [excl]"},
-{t:"Christmas Party",x:"Ho ho ho! This year's office Christmas party will be held at [place] on the [num]th. Dress code is [color] [clothing] only.\n\nThere will be an open bar serving [liquid] and a buffet of [food]. Last year [name] got [adj] drunk, [past] on the photocopier and tried to [verb] Santa. Santa was played by [celeb]. Santa has since moved to [place].\n\nThis year please keep your [adj] [bodyp] to yourself and do NOT bring your [animal]. [excl]!"}
+{t:"The Worst Uber Ride",x:"My Uber driver tonight was a [adj] man named [silly] who drove a [color] minivan that smelled like [food]. The second I got in he started [ing] and asked if I wanted some [liquid] from a jar under his seat. I said no, so he drank it himself and yelled \"[excl]!\"\n\nHalfway there he took a detour through [place] to pick up his [adj] pet [animal]. It sat on my lap the whole ride and kept trying to [verb|something you do TO someone, like lick] my [body]. Then he put on a song by [celeb] and started singing [adv] while doing [num|a speed, like 140] on the highway.\n\nWhen we finally stopped, he turned around, handed me a [noun:k] and said \"keep it, you'll need it.\" I gave him [num|a rating from 1 to 5] stars and a tip of [num|how many] [nouns]. I still have the [noun:k]. It's [adj]."},
+{t:"My Cousin's Wedding",x:"My cousin [name] got married last weekend at a [adj] little chapel next to [place]. The bride wore a [color] [clothing] and the groom showed up [num|how many minutes] minutes late smelling like [liquid].\n\nDuring the vows, the groom [past] so loud that the flower girl started [ing]. Then the priest dropped the rings into a bowl of [food] and had to dig them out with his [body].\n\nAt the reception my uncle got drunk and [adj] and tried to [verb|something you do TO someone, like lick] the DJ, who looked exactly like [celeb]. Grandma danced [adv] on a table until her wig fell off. Somebody's [animal] ate the whole cake.\n\nThe night ended when the bride threw her bouquet and it hit a [noun] and caught fire. Everyone screamed \"[excl]!\" It was the most [adj] wedding I have ever been to. I give the marriage [num|how many months] months."},
+{t:"Vegas Weekend",x:"Last spring the boys and I went to Las Vegas for [name]'s birthday. We landed at noon and by 1pm we had already lost [money] playing blackjack at a [adj] casino.\n\nThat night we went to a club called The [adj] [animal]. The bouncer patted down my [body] and said I looked like a cheap version of [celeb]. Inside, a woman in a [color] [clothing] poured [liquid] in my mouth and told me to [verb]. So I did.\n\nBy 3am I was [ing] on the roof of the hotel with a stranger and a stolen [noun]. I don't remember the rest. I woke up in [place] with a tattoo of [food] on my [body] and [num|how many] missed calls from my mom.\n\nWe had to leave a day early because somebody [past] in the hotel pool. It was me. What happens in Vegas stays in Vegas, except the [nouns]. Those are coming home with me. [excl]!"},
+{t:"Thanksgiving Dinner",x:"Thanksgiving at my aunt's house is always [adj], but this year was the worst one yet. She cooked a [num|a weight in pounds] pound turkey and stuffed it with [nouns] and [food]. It came out of the oven [color] and smelled like [liquid].\n\nBefore we could eat, Grandpa stood up and announced that he has been secretly [ing] with [celeb] since 1998. Grandma threw a [noun] at his [body] and screamed \"[excl]!\"\n\nThen my [adj] cousin brought his new girlfriend, who is [num|how many years] years older than him and carries a pet [animal] everywhere in her [clothing].\n\nWhen it was time to say what we're thankful for, my uncle said \"[nouns]\" and started to [verb] [adv]. Nobody stopped him. The dog [past] under the table and the smoke alarm went off. We ended up eating pie in [place] at midnight. Same time next year."},
+{t:"The Nude Beach",x:"I went to a nude beach for the first time last summer. I was nervous and feeling [adj], so I drank [num|how many] cans of [liquid] in the parking lot first.\n\nThe second I took off my [clothing], a [adj] old man waved at me and yelled \"[excl]!\" He was holding a [noun] and nothing else. Next to him, a lady was rubbing [food] all over her [bodyp] and [ing] at the ocean.\n\nI tried to act normal, so I laid down on my towel and started to [verb]. That's when a seagull landed on my [body] and [past]. Everybody clapped [adv].\n\nThen a guy who looked like [celeb] asked if I wanted to play volleyball with his [nouns]. We played for [num|how many hours] hours. I got sunburned in places I didn't know could burn. My [body] is still [color]. I give the beach [num|a score out of 10] out of 10."},
+{t:"The Haunted Airbnb",x:"We booked a cheap Airbnb in [place] because the photos looked [adj]. The host was a lady named [silly] who said the house came with a free [noun] and \"a little bit of a ghost.\"\n\nThe first night, all the lights started flashing [color] and we heard someone [ing] in the walls. Then the toilet filled up with [liquid] by itself. [name] said it was probably the pipes. Then the pipes said \"[excl].\"\n\nAround [time] I woke up and there was a ghost standing over my bed. It looked exactly like [celeb] and it was wearing my [clothing]. It whispered \"[verb] me\" and touched my [body] with its cold, [adj] hand.\n\nWe packed our [nouns] and drove away [adv]. The host still charged us [money] plus a cleaning fee because the ghost [past] on the carpet. Four stars. Only good thing was the [food] in the fridge."},
+{t:"Banned From Costco",x:"I am no longer allowed in Costco. It started when I tried to buy [num|how many] boxes of [food] and a [adj] [noun] the size of a car.\n\nThe lady giving out free samples handed me a tiny cup of [liquid]. I took [num|how many]. She told me to stop. I told her to [verb]. Things got [adj].\n\nSecurity showed up, a huge guy who looked like [celeb] if he worked out with a [animal]. I panicked, ran into the [clothing] section and hid in a pile of [nouns]. He found me because I was [ing] too loud.\n\nHe grabbed me by the [body] and dragged me past the rotisserie chickens while I screamed \"[excl]!\" A kid in a [color] hoodie filmed the whole thing. It has [num|how many] views now.\n\nI'm banned for life. I still keep my membership card right next to my [body] for [adj] luck. I [past] on the way out, too."},
+{t:"Speed Dating Night",x:"I went to a speed dating night at a [adj] bar in [place]. Every date was [num|how many minutes] minutes long and every single one was a disaster.\n\nMy first date showed up wearing a [color] [clothing] and talked the whole time about her pet [animal]. My second date was a guy named [silly] with a [adj] mustache who kept [ing] under the table. I didn't ask.\n\nThe third one said I looked like [celeb] and asked if he could touch my [body]. I said no. He did it anyway and then [past].\n\nBy the fourth date I had drunk [num|how many] glasses of [liquid] and I was feeling [adj]. I told her my biggest turn-ons are [nouns] and that I like to [verb] [adv] on the first date. She said \"[excl]!\" and left.\n\nI went home alone and ate [food] in the shower. Ten out of ten, would do again."},
+{t:"The House Party",x:"[name] threw a house party on Saturday and everyone partied [adv]. By 10pm there were [num|how many] people in a two bedroom apartment and someone already [past] in the bathtub.\n\nIn the kitchen, a guy in a [color] [clothing] was making shots out of [liquid] and [food]. In the living room, two girls were [ing] on the coffee table while everyone chanted \"[excl]!\"\n\nAround midnight somebody let a [animal] in through the window. It ran straight for the TV and knocked it over. Then the neighbours called the cops because the music sounded like a [adj] [noun] falling down the stairs.\n\nWhen the cops showed up, one of them swore he was [celeb]'s little brother. He took off his hat, grabbed a drink and started to [verb] with us. Nobody went home until [time].\n\nIn the morning there were [nouns] all over the floor, a hole in the wall shaped like somebody's [body], a broken [noun] in the sink and a [adj] stranger asleep in the closet. Best party of the year."},
+{t:"My Roommate's New Boyfriend",x:"My roommate started dating a guy she met at [place], and I hate him. He is [num|an age] years old, he has a [adj] [body], and he calls her \"[silly].\"\n\nHe comes over every night and eats all my [food]. He leaves his [clothing] on the couch and pees with the door open. Last week I caught him [ing] in my bed with my [noun].\n\nHe also brings his pet [animal] everywhere. It stinks like [liquid] and once it [past] on my laptop.\n\nThe walls are thin, so every night I have to hear them [verb] [adv] until [time]. It sounds like a [noun] getting stepped on.\n\nYesterday he told me I look like a [adj] version of [celeb]. I said \"[excl]!\" and threw a bag of [nouns] at him. I'm moving out."},
+{t:"The Camping Trip",x:"A bunch of us went camping at [place] last summer because [name] said it would be [adj]. It was not.\n\nFirst, the tent was missing, so we had to sleep under a [color] tarp and a [noun]. Then it rained [liquid] for [num|how many hours] hours straight.\n\nWe tried to make a fire, but the only thing that would burn was my [clothing]. Dinner was [food] straight out of a can and some [nouns:n] we found in the woods. They tasted [adj].\n\nAt night something huge started [ing] outside the tent. We thought it was a bear. It was a [animal] wearing a fanny pack. It looked me dead in the eyes and said \"[excl].\" Animals can't talk, so I'm pretty sure the [nouns:n] were drugs.\n\nIn the morning I woke up with a tick on my [body] and a rash on my [bodyp]. We drove home [adv] and nobody said a word. Next year we're going to [place] to [verb] by a pool like [adj] people."},
+{t:"The Office Christmas Party",x:"This year's office Christmas party was at [place] and it was a [adj] mess. The dress code was [color] [clothing], so obviously Steve from accounting showed up wearing nothing but a [noun].\n\nThere was an open bar serving [liquid] and a buffet of cold [food]. By 8pm the CEO was [ing] on the photocopier and the interns were playing a drinking game called [silly].\n\nSanta was played by a guy who looked like [celeb]. He made everyone sit on his lap and say what they wanted for Christmas. I said \"[nouns].\" He whispered \"me too\" and squeezed my [body].\n\nThen somebody's [animal] got loose in the server room and the internet went down for [num|how many hours] hours. [name] got so drunk they tried to [verb|something you do TO someone, like lick] the vending machine. The HR lady [past] and quit on the spot.\n\nAt midnight the whole office screamed \"[excl]!\" and threw [nouns] out the window. We all got a very [adj] email the next morning. Merry Christmas."},
+{t:"The Blind Date",x:"My friend set me up on a blind date and said the guy was \"really [adj].\" We met at a bowling alley in [place].\n\nHe showed up in a [color] [clothing] with a [animal] in his backpack. He said it helps with his anxiety.\n\nHe ordered [num|how many] plates of [food] and ate them with his [bodyp]. Every time he got a strike he screamed \"[excl]!\" and did a [adj] little dance that looked like a [noun] having a seizure.\n\nHalfway through, he leaned in and told me he used to date [celeb] but it ended because they were too [adj]. Then he asked if I wanted to go back to his place and [verb]. I said maybe.\n\nAt his place he lit candles that smelled like [liquid] and put on a song about [nouns]. Then he started [ing] [adv] in the middle of the room. I [past] and ran out the back door.\n\nWe're getting married in [num|how many weeks] weeks."},
+{t:"Grandma's 90th Birthday",x:"For Grandma's 90th birthday, the whole family rented out a [adj] restaurant in [place]. Grandma showed up in a [color] [clothing] with her new boyfriend, a [num|an age] year old man named [silly].\n\nEverything was fine until the cake came out. It was shaped like Grandpa's [body] and it was made of [food]. Grandma blew out the candles and screamed \"[excl]!\" so loud that a waiter [past].\n\nThen she grabbed the mic and told everyone about the time she [past] with [celeb] at a party in 1962. My mom tried to stop her. Grandma told her to [verb].\n\nAfter that she drank [num|how many] shots of [liquid], did the splits on the table and started [ing] with her boyfriend in front of everyone. The pastor covered his [bodyp].\n\nFor a present I got her a [noun] and some [nouns]. She called it [adj], which is not a word Grandma says lightly. Happy birthday Grandma. Please never do that again."},
+{t:"The Gym Bro",x:"There's a guy at my gym named [silly] and he is the most [adj] man I have ever seen. He wears a tank top, no pants, and a [clothing] on his head.\n\nEvery morning he drinks [num|how many] litres of [liquid] and eats raw [food] straight out of his gym bag. He calls his muscles \"the [nouns]\" and talks to them out loud.\n\nHis favourite exercise is [ing] while staring at himself in the mirror. Sometimes he grunts so loud it sounds like a [animal] giving birth. Last week he [past] on the bench press and blamed it on the [noun].\n\nHe once told me that if I wanted a [adj] [body] like his, I had to [verb] [adv] every night and stop listening to [celeb]. Then he flexed and screamed \"[excl]!\"\n\nI asked him for his number. He gave me the number for a [noun] store in [place]. I go there every day now. I've lost [num|how many pounds] pounds."},
+{t:"Spring Break in Cancun",x:"For spring break we went to Cancun and stayed at a [adj] resort called the [silly] Palace. The rooms smelled like [liquid] and the pool was [color].\n\nOn the first day, [name] got sunburned so bad a whole layer of [body] skin peeled off in one piece. On the second day we did a booze cruise and I drank [num|how many] margaritas out of a [noun].\n\nThat night we went to a foam party. I lost my [clothing], my phone and my dignity. A man who said he was [celeb]'s cousin taught me how to [verb], then stole my [nouns].\n\nOn the third day we rode a [animal] on the beach. It [past] on me. A local lady said that was good luck and rubbed [food] on my forehead.\n\nBy the end of the trip I had [num|how many] new tattoos and a boyfriend who only talks about [nouns]. We flew home [adv] and I threw up on the plane. When the flight attendant asked if I was okay, I just said \"[excl].\" Mexico is [adj]. I'm going back."},
+{t:"Jury Duty",x:"I got called in for jury duty last month. The case was about a [adj] man who got caught [ing] outside [place] with a stolen [animal:a].\n\nThe judge was [num|an age] years old and kept falling asleep. The guy's lawyer looked exactly like [celeb] and wore a [color] [clothing] to court every day.\n\nOn day two, the guy swore on a stack of [nouns] that he was innocent. He said the [animal:a] followed him home because he smelled like [food].\n\nThen they showed us the security video. In it, the guy was clearly trying to [verb|something you do TO someone, like lick] the [animal:a] while screaming \"[excl]!\" The whole courtroom [past]. One juror fainted. Another one pulled out a [noun:j] and started waving it around.\n\nWe argued [adv] for [num|how many hours] hours. In the end we decided he was guilty of being [adj]. He got [num|how many years] years of community service and he has to carry the [noun:j] everywhere he goes.\n\nI would do jury duty again. They gave us free [liquid] and [nouns]."},
+{t:"The Honeymoon",x:"For our honeymoon we booked a [adj] little cabin in [place]. The website said it had a sauna, a fireplace and a [noun]. It had none of those.\n\nThe first night, my new husband put on a [color] [clothing] and lit a bunch of candles that smelled like [food]. Then he put on a song by [celeb] and started to [verb] at me from across the room. I laughed so hard I [past].\n\nThe next day we went on a hike and got lost for [num|how many hours] hours. A bee stung him on the [body] and it swelled up like a [noun]. I had to carry him back on my [bodyp] while he screamed \"[excl]!\"\n\nOn day three, a [animal] broke into the cabin and ate all our [nouns]. We chased it out with a bottle of [liquid]. Then the power went out and we spent the whole night [ing] in the dark.\n\nIt was the most [adj] week of my life. We've been married for [num|how many days] days and I already need a vacation."},
+{t:"My First Apartment",x:"I finally moved into my first apartment. It's a [adj] basement unit in [place] and the rent is only [money] a month, which should have been a red flag.\n\nThe landlord is a man named [silly] who lives upstairs with [num|how many] cats and a [animal]. He comes down every morning to \"check on the [noun]\" and always stays for an hour.\n\nThe shower only runs [liquid]. The kitchen has a family of [nouns] living in it. There's a hole in the bathroom wall the size of my [body], and every night someone on the other side whispers \"[excl].\"\n\nMy neighbour is a [adj] woman who suntans in her [clothing] in the backyard and yells at me to [verb] every time I walk by. Last week she [past] on my car.\n\nI decorated with [color] curtains, a poster of [celeb] and a lamp shaped like [food]. It's starting to feel like home. I'm [ing] here until the lease is up. It's [adj]."},
+{t:"Karaoke Night",x:"Every Thursday my friends and I go to karaoke at a [adj] bar in [place]. This week [name] signed us up to sing a love song by [celeb].\n\nI had [num|how many] shots of [liquid] first because I can't sing sober. When the music started, I grabbed the mic, took off my [clothing] and started [ing] across the stage like a [animal].\n\nThe crowd went wild. One woman threw a [noun] at me. A guy in the front row cried so hard his [body] turned [color].\n\nThen I forgot the words, so I just yelled \"[excl]!\" and sang about [nouns] for the whole second verse. I hit a high note so [adj] that a glass broke and the bartender [past].\n\nAfter that, the owner asked me to [verb] off the stage [adv]. I didn't. Security had to carry me out by my [bodyp]. I'm banned now. They gave me free [food] on the way out though."},
+{t:"Uncle Gary's Funeral",x:"We buried Uncle Gary last Tuesday. He was a [adj] man who loved three things: [nouns], [food] and his pet [animal], Mr. [silly].\n\nThe service was held at [place], which Gary picked for some [adj] reason. Gary asked to be buried in his favourite [color] [clothing], holding a bottle of [liquid].\n\nHalfway through the eulogy, a woman nobody had ever seen stood up and screamed \"[excl]!\" She said she was Gary's secret wife of [num|how many years] years. Then another woman stood up and said the same thing. Then [celeb] walked in.\n\nMy aunt got so mad she [past] right there in the front row. The priest tried to calm everyone down, but he tripped and fell [adv] into the casket. He landed right on Gary's [body].\n\nAt the reception we ate [food] and shared our favourite memories. Mine is the time Gary taught me how to [verb] in the back of a [noun]. Rest in peace Uncle Gary. You were [ing] until the very end."},
+{t:"Hot Yoga",x:"My doctor told me to try yoga, so I signed up for a class at a [adj] studio in [place]. The teacher was a [num|an age] year old woman named [silly] who wore a [color] [clothing] and no bra.\n\nShe told us to close our eyes and breathe in the smell of [liquid]. Then she lit some incense that smelled like [food] and told us to stretch our [bodyp] toward the sky.\n\nThe first pose was called Downward [animal] Dog. I bent over and [past] so loud the whole room turned around. The guy next to me was already [ing] and didn't even notice.\n\nNext we had to put our [body] behind our head and [verb] [adv]. I pulled something. I heard a pop like a [noun] exploding. I screamed \"[excl]!\" and the teacher said \"good, let it out.\"\n\nAt the end we laid on the floor for [num|how many minutes] minutes while she played a song by [celeb]. I fell asleep and woke up in the parking lot holding a [noun]. Namaste."},
+{t:"My First Tattoo",x:"Last Friday I got drunk on [liquid] and decided to get my first tattoo at a shop in [place] called [silly] Ink. The artist was a [adj] guy with a face tattoo.\n\nI told him I wanted a picture of a [animal] eating [food] on my [body]. He said it was the dumbest idea he'd ever heard and that he would do it for [money].\n\nIt hurt so bad that I started [ing] and screaming \"[excl]!\" To calm me down, he put on a movie with [celeb] in it and gave me a [noun] to squeeze.\n\nThree hours later he held up a mirror. It didn't look like an animal at all. It looked like a [color] [noun] with [nouns] coming out of it.\n\nI [past] on the spot. He said it would look better once it heals. It's been [num|how many weeks] weeks. It looks worse. Now I wear a [clothing] to the beach and [verb] if anyone asks. My mom thinks it's [adj]."},
+{t:"The Escape Room",x:"For [name:b]'s birthday we did an escape room called The [adj] Basement. The guy running it was dressed like a [animal] and said we had [num|how many minutes] minutes to get out or we'd \"never see [celeb] again.\"\n\nThe room was full of weird stuff, like a jar of [liquid], a [color] [clothing] and a giant [noun:c] nailed to the ceiling. The first clue was written on [food]. Somebody ate it, then [past].\n\nWe spent twenty minutes [ing] at a lock with no keyhole. Then [name:b] found a secret door behind a painting of somebody's [body]. Behind the door was a man in a mask who said \"[excl]\" and left.\n\nBy now everyone was [adj] and screaming at each other. I tried to [verb|something you do TO someone, like lick] the wall [adv] and it actually opened. Inside was a box of [nouns] and a note that said \"you [past].\"\n\nWe did not get out in time. The staff had to let us out, and they charged us [money] extra because someone broke the [noun:c]. Best birthday ever."},
+{t:"Missing Pet",x:"MISSING!!\n\nOur [adj] [animal] named [silly] ran away on Saturday night. He was last seen [ing] outside [place] around [time].\n\nHe was wearing a [color] [clothing] and nothing else. He has a scar on his [body] from the time he [past] at a wedding.\n\nHe is very friendly, but he will [verb|something you do TO someone, like lick] you if you make eye contact. Do NOT feed him [food]. It makes him [adj].\n\nHe comes when you call his name, or if you yell \"[excl]\" really loud. He loves [nouns], belly rubs and movies with [celeb] in them.\n\nIf you find him, please bring him back to [name]. The reward is [money] and a [noun]. No questions asked. We miss him so much. The house feels so [adj] without him."},
+{t:"One Star Review",x:"ONE STAR. I came here for my birthday with [name] because the reviews said it was [adj]. The reviews lied.\n\nWe waited [num|how many minutes] minutes for a table next to the bathroom. Our waiter was a man named [silly] who kept [ing] at our table and calling me \"sweet [noun].\"\n\nI ordered the [food:f] and the plate came out covered in [liquid] with a [color] hair on top. When I complained, the chef came out, took off his [clothing] and [past] right on my plate.\n\nThen a [animal] ran through the kitchen and the whole staff started screaming \"[excl]!\" My date left with a guy wearing a [celeb] Halloween mask. The bathroom had no door and a [noun] in the sink.\n\nThe bill was [money]. I paid in [nouns]. On my way out the hostess told me to [verb] and slapped my [body]. Would not come back. Okay, maybe for the [food:f]. It was [adj]."},
+{t:"The Massage",x:"I booked a [num|how many minutes] minute massage because my [body] has been [adj] for weeks. My massage therapist was a woman named [silly] with very cold hands and a [color] mustache.\n\nShe told me to take off my [clothing] and lie face down on the table. Then she lit a candle that smelled like [food] and put on a [celeb] podcast.\n\nShe rubbed [liquid] all over my [bodyp] and started [ing]. Then she climbed on top of me and walked up and down my back like a [animal]. I heard a noise like a [noun] snapping in half. It was me.\n\nI yelled \"[excl]!\" and she said \"relax, that's normal.\" Then she told me to [verb] [adv] and breathe. I [past].\n\nWhen it was over she charged me [money] and gave me a free [noun]. I left her a tip and a one star review. I'm going back next week. My back is [adj] now."},
+{t:"The Road Trip",x:"Last summer [num|how many people] of us squeezed into [name:r]'s tiny [color] car and drove to [place] for the weekend. It was supposed to take four hours. It took eleven.\n\nThe first problem was the snacks. Somebody only packed [food] and a cooler full of [liquid]. By hour two the car smelled like a [adj] [animal].\n\nThen we got pulled over because [name:r] was [ing] with the windows down. The cop looked like [celeb] and said we had to [verb] or go to jail. We did it. It was [adj].\n\nAt a gas station in the middle of nowhere, a man in a [clothing] tried to sell us a [noun] for [money]. We bought two.\n\nWhen we finally got there, the hotel had given away our room. We slept in the car with our [bodyp] hanging out the windows. In the morning someone had stolen all our [nouns]. I screamed \"[excl]!\" and [past] in the parking lot. Then we drove home [adv]. Best trip ever."}
 ];
-function compile(x){const parts=[],blanks=[],keys={};let last=0,m;const re=/\[(\w+)(?::(\w+))?\]/g;while(m=re.exec(x)){parts.push(x.slice(last,m.index));let i;if(m[2]&&keys[m[2]]!=null)i=keys[m[2]];else{i=blanks.length;blanks.push(m[1]);if(m[2])keys[m[2]]=i}parts.push(i);last=re.lastIndex}parts.push(x.slice(last));return{parts,blanks}}
+function compile(x){const parts=[],blanks=[],keys={};let last=0,m;const re=/\[(\w+)(?::(\w+))?(?:\|([^\]]+))?\]/g;while(m=re.exec(x)){parts.push(x.slice(last,m.index));let i;if(m[2]&&keys[m[2]]!=null)i=keys[m[2]];else{i=blanks.length;blanks.push({t:m[1],h:m[3]||""});if(m[2])keys[m[2]]=i}parts.push({i,ty:m[1]});last=re.lastIndex}parts.push(x.slice(last));return{parts,blanks}}
 const CS=STORIES.map(s=>compile(s.x));
 const $=id=>document.getElementById(id);
 const app=$("app");
 const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const k in props){const v=props[k];if(k==="text")e.textContent=v;else if(k==="on")for(const ev in v)e.addEventListener(ev,v[ev]);else if(k==="cls")e.className=v;else if(k==="for")e.htmlFor=v;else if(k.startsWith("aria-")||k==="style")e.setAttribute(k,v);else e[k]=v}for(const c of [].concat(kids))if(c!=null&&c!==false)e.append(c);return e};
 const clean=v=>{let o="";for(const ch of String(v==null?"":v)){const c=ch.codePointAt(0);if(c<32||(c>=0x200b&&c<=0x200f)||(c>=0x2028&&c<=0x202e)||(c>=0x2060&&c<=0x206f)||c===0xfeff)continue;o+=ch}return o.replace(/\s+/g," ").trim().slice(0,30)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
 const rid=()=>Math.random().toString(36).slice(2,10);
 const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const pid=store.get("adml-pid")||rid();store.set("adml-pid",pid);
 let myName=store.get("adml-name");
 
 /* ---------- word checks ---------- */
-const NUMW=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|gazillion|dozen|infinity)\b/i;
+const NUMW=/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|gazillion|dozen|infinity|half)\b/i;
+const IRREG=/(people|feet|teeth|geese|mice|lice|sheep|deer|fish|men|women|children|oxen|moose|cacti|fungi|data|series|police|cattle)$/;
 function check(type,raw,names){
-  const v=clean(raw),last=(v.split(" ").pop()||"").toLowerCase().replace(/[^a-z]/g,"");
+  const v=clean(raw),lw=v.toLowerCase(),last=(lw.split(" ").pop()||"").replace(/[^a-z]/g,"");
   if(!v)return["err","Fill this one in"];
   if(v.split(" ").length>4)return["err","Keep it to 1 to 4 words"];
-  if(type==="num"&&!/\d/.test(v)&&!NUMW.test(v))return["err","Needs to be a number, like 69 or forty"];
+  if(type==="num"&&!/\d/.test(v)&&!NUMW.test(v))return["err","Needs to be a number, like 12 or forty"];
+  if(type==="time"&&!/^\d{1,2}$/.test(v)&&!/\d{1,2}(:\d{2})?\s*(am|pm)|\d{1,2}:\d{2}/i.test(v)&&!/(midnight|noon|sunrise|sunset|dawn|o'?clock|morning|night|lunch|dinner|breakfast)/i.test(v))return["err","Give a time, like 3:45 or 2am"];
+  if(type==="money"&&!/\d/.test(v)&&!NUMW.test(v)&&!/(cent|dollar|buck|loonie|toonie|penny|nickel|dime|quarter|grand)/i.test(v))return["err","Give an amount, like $40 or 12 cents"];
   if(type==="ing"&&!last.endsWith("ing"))return["err","Has to end in -ing, like dancing"];
-  if(type==="nouns"&&!/(s|i|en|ae|people|feet|teeth|geese|mice|lice|sheep|deer|fish)$/.test(last))return["warn","Plural means more than one, usually ends in s"];
-  if(type==="bodyp"&&!/(s|i|en|feet|teeth)$/.test(last))return["warn","Plural means more than one, like toes"];
-  if(type==="adv"&&!last.endsWith("ly")&&!/^(fast|hard|well|loud|slow|late|soon|often|never|always|backwards|sideways|upside)$/.test(last))return["warn","Most adverbs end in -ly, like loudly"];
-  if(type==="past"&&!/(ed|t|en|n|ew|ang|ank|ung|ole|ode|ote|ore|ook|ame|ave|ade|aw|ought|aught|ept|ell|ound|ade|ose|ew|ug|ung|it|ut|ad|id|on|ay|ay|ee|ew|ok|ut|uck|ung|ank|ent|elt|ilt|ost|ast|oke|ay|ept|ight)$/.test(last))return["warn","Past tense, like burped or ran"];
-  if(type==="verb"&&(last.endsWith("ing")||last.endsWith("ed")&&last.length>4))return["warn","Use the plain form, like lick, not licking or licked"];
-  if(type==="adj"&&last.endsWith("ly")&&!/(silly|ugly|curly|holy|lovely|smelly|jelly|hilly|bubbly|lonely|deadly|friendly|ghostly|grisly|wobbly|sickly|crinkly|prickly|jolly|chilly|frilly|surly|burly|womanly|manly|lowly|costly|elderly|oily|wiggly|giggly)$/.test(last))return["warn","That sounds like an adverb. Try sticky or moist"];
-  if(type==="name"&&names&&names.length&&!names.some(n=>n.toLowerCase()===v.toLowerCase()))return["warn","Pick someone who's playing"];
+  if(type==="verb"&&last.endsWith("ing"))return["err","No -ing here. Plain form, like lick"];
+  if((type==="nouns"||type==="bodyp")&&!/s$/.test(last)&&!IRREG.test(last))return["err","Has to be more than one, like socks or toes"];
+  if(type==="noun"&&/^(some|many|two|three)\b/.test(lw))return["warn","Just one thing, like toaster"];
+  if(type==="adv"&&!last.endsWith("ly")&&!/^(fast|hard|well|loud|slow|late|soon|often|never|always|backwards|sideways|upside|together|alone|naked)$/.test(last))return["warn","Most adverbs end in -ly, like loudly"];
+  if(type==="past"&&!/(ed|ept|ought|aught|ew|ung|ang|ank|ode|ote|ore|oke|ook|ame|ave|ade|aw|ell|ound|ost|elt|ilt|ent|ept|it|ut|ad|id|on|ay|ee|ug|uck|ight|ran|ate|ame|fled|led|bled|sat|met|got|hit|shot|won|up|out|off|down)$/.test(last))return["warn","Has to be something that already happened, like burped or ran"];
+  if(type==="verb"&&last.endsWith("ed")&&!/(need|feed|bleed|breed|speed|shed|wed|weed|seed|proceed|succeed|exceed|bed|shred|sled|plead|read|spread|head|bobsled)$/.test(last))return["warn","Use the plain form, like lick, not licked"];
+  if(type==="adj"&&last.endsWith("ly")&&!/(silly|ugly|curly|holy|lovely|smelly|jelly|hilly|bubbly|lonely|deadly|friendly|ghostly|wobbly|sickly|prickly|jolly|chilly|frilly|surly|burly|manly|costly|elderly|oily|wiggly|giggly|bodily|homely|lively|ugly|unruly|sparkly|snuggly|cuddly|pearly|squiggly|womanly|motherly|fatherly|beastly|ungodly|saintly|wooly|scaly|gnarly)$/.test(last))return["warn","That sounds like an adverb. Try a word like sticky or moist"];
+  if(type==="adj"&&last.endsWith("ing"))return["warn","Should describe something, like sweaty or loud"];
+  if(type==="name"&&names&&names.length&&!names.some(n=>n.toLowerCase()===lw))return["warn","Pick someone who's playing"];
   return null;
 }
-function blankField(type,id,val,names,onInput){
-  const t=TYPES[type]||[type.toUpperCase(),""];
+const exCache={};
+function examples(type,key){if(!exCache[key]){const bank=TYPES[type]?TYPES[type][2]:[];exCache[key]=sample(bank,3)}return exCache[key]}
+function blankField(b,id,val,names,key,onInput){
+  const t=TYPES[b.t]||[b.t.toUpperCase(),"",[]];
+  const bank=b.t==="name"?(names||[]):t[2];
+  const ex=b.t==="name"?[]:examples(b.t,key);
+  const hint=(b.h?b.h.charAt(0).toUpperCase()+b.h.slice(1):t[1])+(ex.length&&!/\blike\b/i.test(b.h)?". Like "+ex.join(", "):"");
   const inp=el("input",{type:"text",id,autocomplete:"off",autocapitalize:"off",spellcheck:false,maxLength:30,value:val||""});
   const msg=el("div",{cls:"msg"});
-  const show=()=>{const r=check(type,inp.value,names);if(r&&clean(inp.value)){msg.className="msg "+r[0];msg.textContent=r[1]}else{msg.className="msg";msg.textContent=""}};
+  const show=()=>{const r=check(b.t,inp.value,names);if(r&&clean(inp.value)){msg.className="msg "+r[0];msg.textContent=r[1]}else{msg.className="msg";msg.textContent=""}};
+  const set=v=>{inp.value=v;show();onInput&&onInput(clean(v))};
   inp.addEventListener("input",()=>{show();onInput&&onInput(clean(inp.value))});
   if(inp.value)setTimeout(show);
-  const box=el("div",{cls:"blank"},[el("label",{for:id},[document.createTextNode(t[0]),el("span",{cls:"hint",text:t[1]})]),inp,msg]);
-  if(type==="name"&&names&&names.length)box.append(el("div",{cls:"chips"},names.map(n=>el("button",{type:"button",text:n,on:{click:()=>{inp.value=n;show();onInput&&onInput(n)}}}))));
-  box.validate=()=>{const r=check(type,inp.value,names);if(r){msg.className="msg "+r[0];msg.textContent=r[1]}return r};
+  const box=el("div",{cls:"blank"},[el("label",{for:id},[document.createTextNode(t[0]),el("span",{cls:"hint",text:hint})]),inp,msg]);
+  if(b.t==="name"&&bank.length)box.append(el("div",{cls:"chips"},bank.map(n=>el("button",{type:"button",text:n,on:{click:()=>set(n)}}))));
+  else if(bank.length){
+    const panel=el("div",{cls:"bank"});
+    const fillBank=()=>{panel.replaceChildren(el("div",{cls:"chips"},sample(bank.filter(w=>!ex.includes(w)),12).map(w=>el("button",{type:"button",text:w,on:{click:()=>{set(w);panel.classList.remove("open");tg.textContent="Need ideas?"}}}))),el("button",{type:"button",cls:"idea",text:"Show me different ones",on:{click:fillBank}}))};
+    const tg=el("button",{type:"button",cls:"idea",text:"Need ideas?",on:{click:()=>{const o=panel.classList.toggle("open");tg.textContent=o?"Hide ideas":"Need ideas?";if(o)fillBank()}}});
+    box.append(tg,panel);
+  }
+  box.validate=()=>{const r=check(b.t,inp.value,names);if(r){msg.className="msg "+r[0];msg.textContent=r[1]}return r};
   box.inp=inp;return box;
 }
 
-/* ---------- story + reveal ---------- */
+/* ---------- story text, with grammar fixes ---------- */
+function polish(type,w){w=clean(w)||"???";if(type==="money"&&/^\d+(\.\d+)?$/.test(w))w="$"+w;if(type==="time"&&/^\d{1,2}$/.test(w))w=w+" o'clock";return w}
+function assemble(s,words){
+  const out=CS[s].parts.map(p=>typeof p==="string"?{t:p}:{w:polish(p.ty,words[p.i]),ix:p.i,ty:p.ty});
+  for(let k=0;k<out.length;k++){const o=out[k];if(o.t!=null)continue;let w=o.w;const prev=k>0?out[k-1]:null;
+    if(w!=="???"){
+      if(prev&&/\b(a|an|the|my|his|her|their|our|your|some)\s$/i.test(prev.t))w=w.replace(/^(a|an|the|my|his|her|their|our|your)\s+/i,"");
+      if(prev){const m=prev.t.match(/\b(a|an)\s$/i);if(m){const an=(/^[aeiou]/i.test(w)&&!/^(uni|use|usu|one|once|eu|ur[aeiou])/i.test(w))||/^(hour|honest|honou?r|8|11|18|80)/i.test(w);let art=an?"an":"a";if(m[1][0]==="A")art=art[0].toUpperCase()+art.slice(1);prev.t=prev.t.slice(0,prev.t.length-m[0].length+ (m[0].length-m[1].length-1))+art+" "}}
+      if(!prev||o.ty==="silly"||o.ty==="name"||o.ty==="celeb"||/(^|[.!?]\s+|\n\s*|"\s*)$/.test(prev.t))w=w.charAt(0).toUpperCase()+w.slice(1);
+      const nx=out[k+1];if(nx&&nx.t!=null&&/^[.!?]/.test(nx.t))w=w.replace(/[.!?]+$/,"");
+    }
+    o.w=w}
+  return out;
+}
 function storyNode(s,words,by,anim){
   const box=el("div",{cls:"story"+(anim?" anim":"")});let n=0;
-  for(const p of CS[s].parts){
-    if(typeof p==="string")box.append(document.createTextNode(p));
-    else{const m=el("mark",{text:words[p]||"???"});if(anim)m.style.animationDelay=(0.25+n*0.11)+"s";if(by&&by[p])m.append(el("small",{text:by[p]}));box.append(m);n++}
+  for(const o of assemble(s,words)){
+    if(o.t!=null)box.append(document.createTextNode(o.t));
+    else{const m=el("mark",{text:o.w});if(anim)m.style.animationDelay=(0.2+n*0.09)+"s";box.append(m);if(by&&by[o.ix])box.append(el("sup",{text:by[o.ix]}));n++}
   }
   return box;
 }
-const plain=(s,w)=>STORIES[s].t+"\n\n"+CS[s].parts.map(p=>typeof p==="string"?p:(w[p]||"???")).join("");
+const plain=(s,w)=>STORIES[s].t+"\n\n"+assemble(s,w).map(o=>o.t!=null?o.t:o.w).join("");
 function copyBtn(s,w){const b=el("button",{text:"Copy story",on:{click:()=>{navigator.clipboard.writeText(plain(s,w)).then(()=>{b.textContent="Copied, paste it in the chat"},()=>{b.textContent="Couldn't copy"})}}});return b}
 let overlayOn=false;
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#ffd93b","#ffffff","#170605","#ff9a8a","#7be0ff"];for(let i=0;i<40;i++){const c=el("div",{cls:"conf"});c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*1.8)+"s";c.style.animationDelay=Math.random()*0.5+"s";document.body.append(c);setTimeout(()=>c.remove(),4500)}}
-function playOverlay(names,done){
+function playOverlay(names,reader,done){
   overlayOn=true;const ov=$("ov"),t=$("ovt");
-  const lines=["Mixing it all together"].concat(shuffle(names).slice(0,4).map(n=>"Adding "+n+"'s nonsense"),["Making it worse","Okay. Brace yourselves"]);
+  const lines=["Mixing it all together"].concat(shuffle(names).slice(0,3).map(n=>"Adding "+n+"'s nonsense"),["Making it worse"]);
+  if(reader)lines.push("Picking a reader...",reader+" is reading!");else lines.push("Okay. Brace yourselves");
   let i=0;t.textContent=lines[0];ov.classList.remove("on");void ov.offsetWidth;ov.classList.add("on");
-  const iv=setInterval(()=>{i=Math.min(i+1,lines.length-1);t.textContent=lines[i]},4200/lines.length);
-  setTimeout(()=>{clearInterval(iv);ov.classList.remove("on");overlayOn=false;confetti();done()},4300);
+  const iv=setInterval(()=>{i=Math.min(i+1,lines.length-1);t.textContent=lines[i]},4800/lines.length);
+  setTimeout(()=>{clearInterval(iv);ov.classList.remove("on");overlayOn=false;confetti();done()},4900);
 }
 function storyPicker(sel,used,onPick){
   const g=el("div",{cls:"stories"});
@@ -221,35 +277,40 @@ function storyPicker(sel,used,onPick){
 }
 
 /* ---------- state ---------- */
-let mode="home",solo=null,lastKey="",animNext=false;
-let client=null,base="",code="",isHost=false,game=null,players={},me={a:{},d:false,r:""},netOn=false,hb=null,pushT=null,revealT=null,pick=0,used=[],sitOut=[],joinTimer=null,joinFail="",oldVersion=false,seenReveal="";
-function setNet(on,text){const was=netOn;netOn=on;const n=$("net");n.className="net"+(on?" on":(client?" off":""));n.textContent=text||(on?"Connected, room "+code:(client?"Bad signal, reconnecting. Your stuff is saved":"Not connected"));if(was!==on&&mode==="live"&&game&&game.ph==="fill"&&me.d)render(true)}
+let mode="home",solo=null,lastKey="",animNext=false,showWho=false;
+let lastStateAt=0,connectedAt=0,satLast=[],client=null,base="",code="",isHost=false,game=null,players={},me={a:{},d:false,r:""},netOn=false,hb=null,pushT=null,revealT=null,pick=0,used=[],sitOut=[],joinTimer=null,joinFail="",oldVersion=false,seenReveal="";
+function setNet(on,text){const was=netOn;netOn=on;const n=$("net");n.className="net"+(on?" on":(client?" off":""));n.textContent=text||(on?"Connected":(client?"Bad signal, reconnecting. Your stuff is saved":"Not connected"));if(was!==on&&mode==="live"&&game&&game.ph==="fill"&&me.d)render(true)}
+function badge(){const rb=$("rb"),on=mode==="live"&&!!code;if(on)$("rbc").textContent=code;rb.classList.toggle("on",on);document.body.classList.toggle("inroom",on)}
+let leaveArm=0;
+$("rbl").addEventListener("click",()=>{const b=$("rbl");if(Date.now()-leaveArm>3000){leaveArm=Date.now();b.textContent="Sure?";setTimeout(()=>{b.textContent="Leave"},3000);return}store.set("adml-room","");if(isHost)store.set("adml-host","");try{if(client&&client.connected)client.publish(base+"/p/"+pid,"",{qos:1,retain:true},()=>location.reload());else location.reload()}catch(e){location.reload()}setTimeout(()=>location.reload(),1500)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&client&&!client.connected)try{client.reconnect()}catch(e){}});
 addEventListener("online",()=>{if(client){if(client.connected)setNet(true);else try{client.reconnect()}catch(e){}}});
 addEventListener("offline",()=>{if(client)setNet(false)});
 function pub(topic,obj,retain){if(client&&client.connected)client.publish(topic,obj==null?"":JSON.stringify(obj),{qos:1,retain:!!retain})}
-function pushMe(now){clearTimeout(pushT);if(code)store.set("adml-me-"+code,JSON.stringify(me));const go=()=>pub(base+"/p/"+pid,{v:VERSION,n:clean(myName),r:me.r,a:me.a,d:me.d,t:Date.now()},true);if(now)go();else pushT=setTimeout(go,500)}
+function pushMe(now){clearTimeout(pushT);if(code){store.set("adml-me-"+code,JSON.stringify(me));store.set("adml-room",JSON.stringify({c:code,t:Date.now()}))}const go=()=>pub(base+"/p/"+pid,{v:VERSION,n:clean(myName),r:me.r,a:me.a,d:me.d,t:Date.now()},true);if(now)go();else pushT=setTimeout(go,500)}
 function pubState(){if(isHost&&game){game.t=Date.now();pub(base+"/state",game,true)}}
 function connect(c,host){
   code=c;base="afterdarkml/v3/"+c;isHost=host;
   try{const m=JSON.parse(store.get("adml-me-"+c)||"null");if(m&&typeof m==="object"&&m.a&&typeof m.r==="string")me={a:m.a,d:!!m.d,r:m.r,st:Number(m.st)||0}}catch(e){}
-  if(typeof mqtt==="undefined"){setNet(false,"No internet, can't reach the game");return false}
+  if(typeof mqtt==="undefined"){setNet(false,"Can't reach the game");joinFail="Couldn't load the game. Check your internet and try again.";return false}
   if(client)try{client.end(true)}catch(e){}
   try{client=mqtt.connect(BROKER,{clientId:"adml_"+pid+"_"+rid().slice(0,4),keepalive:30,reconnectPeriod:2500,connectTimeout:20000,clean:true,queueQoSZero:false})}catch(e){client=null;setNet(false,"Can't connect from here");joinFail="The app you opened this in is blocking the game. Tap the share or ... button and open it in Safari or Chrome instead.";return false}
-  client.on("connect",()=>{setNet(navigator.onLine!==false);client.subscribe([base+"/state"].concat(isHost?[base+"/p/+"]:[]),{qos:1});pushMe(true);if(isHost&&game)pubState()});
+  client.on("connect",()=>{connectedAt=Date.now();setNet(navigator.onLine!==false);client.subscribe([base+"/state"].concat(isHost?[base+"/p/+"]:[]),{qos:1});pushMe(true);if(isHost&&game)pubState()});
   client.on("reconnect",()=>setNet(false));client.on("offline",()=>setNet(false));client.on("error",()=>setNet(false));
   client.on("message",(t,buf)=>{
     const raw=buf&&buf.length?buf.toString():"";let d=null;if(raw)try{d=JSON.parse(raw)}catch(e){return}
     if(t===base+"/state"){if(d)onState(d)}
     else if(isHost&&t.indexOf(base+"/p/")===0)onPlayer(t.slice(base.length+3),d);
   });
-  clearInterval(hb);hb=setInterval(()=>{pushMe(true);if(isHost)render()},25000);
+  clearInterval(hb);hb=setInterval(()=>{pushMe(true);if(isHost){syncLobby();pubState();render()}else render()},25000);
+  store.set("adml-room",JSON.stringify({c,t:Date.now()}));
   return true;
 }
 function onState(d){
   if(typeof d!=="object"||!d.r)return;
-  if(d.v!==VERSION){oldVersion=d.v>VERSION;render(true);return}
-  clearTimeout(joinTimer);joinFail="";
+  if(d.v!==VERSION){oldVersion=true;render(true);return}
+  clearTimeout(joinTimer);joinFail="";lastStateAt=Date.now();
+  if(isHost&&d.h!==pid&&game&&(d.t||0)>(game.t||0)){isHost=false;store.set("adml-host","")}
   if(isHost){if(d.h===pid&&!game){game=d;used=Array.isArray(d.used)?d.used:[];if(typeof d.s==="number")pick=d.s;if(me.r!==d.r)me={a:{},d:false,r:d.r};pushMe(true);if(d.ph==="reveal")seenReveal=d.r;hostCheck();render(true)}return}
   if(typeof d.s!=="number"||!STORIES[d.s])return;
   const prev=game;game=d;
@@ -257,15 +318,21 @@ function onState(d){
   if(d.ph==="reveal"&&seenReveal!==d.r){seenReveal=d.r;startReveal();return}
   render();
 }
-const active=()=>{const now=Date.now(),out=[];for(const id in players){const p=players[id];if(id===pid)continue;if(p&&p.n&&now-(p.t||0)<150000)out.push({id,n:p.n})}if(clean(myName))out.unshift({id:pid,n:clean(myName)});return out};
+const active=()=>{const now=Date.now(),by={};const mine=clean(myName).toLowerCase();for(const id in players){const p=players[id];if(id===pid)continue;if(!(p&&p.n&&!p.bad&&now-(p.t||0)<150000))continue;const k=p.n.toLowerCase();if(k===mine)continue;if(!by[k]||(players[by[k].id].t||0)<(p.t||0))by[k]={id,n:p.n}}const out=Object.values(by);if(clean(myName))out.unshift({id:pid,n:clean(myName)});return out};
 const answersOf=id=>id===pid?me.a:((players[id]&&players[id].r===game.r&&players[id].a&&typeof players[id].a==="object")?players[id].a:{});
 const doneOf=id=>id===pid?me.d:!!(players[id]&&players[id].r===game.r&&players[id].d);
 function onPlayer(id,d){
   if(!d){delete players[id];render();return}
   if(d.v!==VERSION){players[id]={n:clean(d.n)+" (old copy)",t:d.t,bad:true};render();return}
   players[id]={n:clean(d.n),r:d.r,a:d.a,d:!!d.d,t:Number(d.t)||0};
-  hostCheck();render();
+  if(game&&game.ph==="fill"&&game.as&&!game.as[id]&&players[id].n){
+    const lw=players[id].n.toLowerCase(),now=Date.now();
+    const seat=Object.keys(game.as).find(sid=>sid!==id&&sid!==pid&&clean(game.names[sid]).toLowerCase()===lw);
+    if(seat){const as=Object.assign({},game.as),names=Object.assign({},game.names);as[id]=as[seat];delete as[seat];names[id]=names[seat];delete names[seat];game=Object.assign({},game,{as,names,done:(game.done||[]).filter(x=>x!==seat)});pubState()}
+  }
+  hostCheck();syncLobby();render();
 }
+function syncLobby(){if(!isHost||!game||game.ph!=="lobby")return;const l=playing().map(p=>p.n),n=l.length,b=CS[pick].blanks.length,per=n?Math.floor(b/n):0,info=n+(n===1?" player":" players")+(n?", "+per+" words each":"");if(l.join("|")!==(game.lobby||[]).join("|")||info!==game.info){game.lobby=l;game.info=info;pubState()}}
 function hostCheck(){
   if(!isHost||!game||game.ph!=="fill")return;
   const ids=Object.keys(game.as||{}),dn=ids.filter(doneOf);
@@ -278,116 +345,155 @@ function hostNewRoom(){
   game={v:VERSION,h:pid,r:rid(),ph:"lobby",s:0,as:{},names:{},done:[],used:[]};me={a:{},d:false,r:game.r};
   mode="live";joinFail="";if(!connect(c,true))game=null;render(true);
 }
+function playing(){const a=active().filter(p=>!sitOut.includes(p.id));if(a.length<=MAX)return a;const host=a[0],rest=a.slice(1);rest.sort((x,y)=>(satLast.includes(y.id)?1:0)-(satLast.includes(x.id)?1:0));return [host].concat(rest).slice(0,MAX)}
+function houseWord(b,names){if(b.t==="name")return names[Math.floor(Math.random()*names.length)]||"Steve";const bank=TYPES[b.t]?TYPES[b.t][2]:[];return bank[Math.floor(Math.random()*bank.length)]||"???"}
 function hostDeal(){
-  const ps=active().filter(p=>!sitOut.includes(p.id));if(!ps.length)return;
-  const bl=CS[pick].blanks,order=shuffle(bl.map((_,i)=>i)),as={},names={};
+  const ps=playing();if(!ps.length)return;satLast=active().filter(p=>!sitOut.includes(p.id)&&!ps.some(q=>q.id===p.id)).map(p=>p.id);
+  const bl=CS[pick].blanks,N=ps.length,per=Math.floor(bl.length/N),order=shuffle(bl.map((_,i)=>i)),as={},names={},hw={};
   ps.forEach(p=>{as[p.id]=[];names[p.id]=p.n});
-  order.forEach((ix,k)=>as[ps[k%ps.length].id].push(ix));
+  order.forEach((ix,k)=>{if(k<per*N)as[ps[k%N].id].push(ix);else hw[ix]=houseWord(bl[ix],ps.map(p=>p.n))});
   for(const k in as)as[k].sort((a,b)=>a-b);
   if(!used.includes(pick))used.push(pick);
-  const mx=Math.max(...Object.values(as).map(a=>a.length));
-  game={v:VERSION,h:pid,r:rid(),ph:"fill",s:pick,as,names,done:[],used,dl:Date.now()+(mx*PER+10)*1000};
+  game={v:VERSION,h:pid,r:rid(),ph:"fill",s:pick,as,names,hw,done:[],used,dl:Date.now()+(per*PER+45)*1000};
   me={a:{},d:false,r:game.r,st:Date.now()};pushMe(true);pubState();render(true);
 }
 function hostReveal(){
   const w=[],by=[];
   for(const id in game.as){const a=answersOf(id);for(const ix of game.as[id]){w[ix]=clean(a[ix])||"???";by[ix]=game.names[id]||""}}
+  for(const ix in (game.hw||{})){w[ix]=clean(game.hw[ix]);by[ix]="house"}
   for(let i=0;i<CS[game.s].blanks.length;i++)if(!w[i])w[i]="???";
-  game=Object.assign({},game,{ph:"reveal",w,by});pubState();seenReveal=game.r;startReveal();
+  const ids=Object.keys(game.as),sub=ids.filter(doneOf),pool=sub.length?sub:ids;const reader=pool[Math.floor(Math.random()*pool.length)];
+  game=Object.assign({},game,{ph:"reveal",w,by,reader});pubState();seenReveal=game.r;startReveal();
 }
-function hostLobby(){game={v:VERSION,h:pid,r:rid(),ph:"lobby",s:pick,as:{},names:{},done:[],used};me={a:{},d:false,r:game.r};pushMe(true);pubState();render(true)}
+function hostLobby(){const fresh=STORIES.map((_,i)=>i).filter(i=>!used.includes(i));if(fresh.length)pick=fresh[Math.floor(Math.random()*fresh.length)];game={v:VERSION,h:pid,r:rid(),ph:"lobby",s:pick,as:{},names:{},done:[],used};me={a:{},d:false,r:game.r};pushMe(true);pubState();render(true)}
 function startReveal(){
   const names=game.names?Object.values(game.names).map(clean):[];
-  playOverlay(names,()=>{animNext=true;render(true)});
+  const rn=game.reader&&game.names?clean(game.names[game.reader]):"";
+  showWho=false;playOverlay(names,rn,()=>{animNext=true;render(true)});
 }
+function takeOver(){
+  if(!game||!client)return;isHost=true;store.set("adml-host",code);
+  try{client.subscribe(base+"/p/+",{qos:1})}catch(e){}
+  const names=Object.assign({},game.names||{});
+  if(game.as&&!game.as[pid]){const old=Object.keys(game.as).find(id=>clean(names[id]).toLowerCase()===clean(myName).toLowerCase());if(old){const as=Object.assign({},game.as);as[pid]=as[old];delete as[old];names[pid]=names[old];delete names[old];game.as=as}}
+  names[pid]=clean(myName);
+  game=Object.assign({},game,{h:pid,names,dl:game.ph==="fill"?Date.now()+90000:game.dl});used=Array.isArray(game.used)?game.used:[];pick=game.s||0;
+  pubState();render(true);
+}
+const hostGone=()=>!isHost&&game&&lastStateAt&&netOn&&Date.now()-lastStateAt>80000;
 function joinRoom(c){
-  c=c.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);if(c.length!==4)return;
+  c=String(c).toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);if(c.length!==4)return;
   const h=store.get("adml-host")===c;
-  game=null;players={};joinFail="";mode="live";
-  if(h){isHost=true}
-  if(!connect(c,h)){if(!joinFail)joinFail="Couldn't load the game. Check your internet and reopen the file.";render(true);return}
-  clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(!game){joinFail="Can't find room "+c+". Double check the code with the host.";render(true)}},9000);
+  game=null;players={};joinFail="";oldVersion=false;mode="live";isHost=h;
+  if(!connect(c,h)){render(true);return}
+  clearTimeout(joinTimer);joinTimer=setTimeout(()=>{if(!game){joinFail="Can't find room "+c+". Double check the code with the host. If the signal's bad, it might just need a sec.";render(true)}},12000);
   render(true);
+}
+
+/* ---------- save the night ---------- */
+const nightKey=()=>"adml-night-"+new Date(Date.now()-6*3600e3).toISOString().slice(0,10);
+function nightList(){try{const a=JSON.parse(store.get(nightKey())||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveStory(id,s,w,reader){const a=nightList();if(a.some(x=>x.id===id))return;a.push({id,t:STORIES[s].t,x:plain(s,w).split("\n\n").slice(1).join("\n\n"),r:reader||""});store.set(nightKey(),JSON.stringify(a.slice(-60)))}
+let nightOpen=false;
+function nightBtn(){const n=nightList().length;return n?el("button",{text:"Tonight's stories ("+n+")",on:{click:()=>{nightOpen=true;renderNight()}}}):null}
+function renderNight(){
+  const a=nightList();
+  const all=a.map((x,i)=>(i+1)+". "+x.t+(x.r?" (read by "+x.r+")":"")+"\n\n"+x.x).join("\n\n\n");
+  const cb=el("button",{cls:"go",text:"Copy all of them",on:{click:()=>{navigator.clipboard.writeText("After Dark Madlibs, the whole night\n\n"+all).then(()=>{cb.textContent="Copied, paste it in the chat"},()=>{cb.textContent="Couldn't copy"})}}});
+  app.replaceChildren(el("h2",{text:"Tonight's stories"}),el("p",{cls:"mute",text:a.length+(a.length===1?" story":" stories")+" so far. Saved on this phone."}),
+    el("div",{cls:"row",style:"margin:0 0 18px"},[el("button",{text:"Back to the game",on:{click:()=>{nightOpen=false;render(true)}}}),cb]),
+    ...a.map((x,i)=>el("div",{cls:"blank"},[el("span",{cls:"tag",text:(i+1)+". "+x.t+(x.r?", read by "+x.r:"")}),el("div",{cls:"story",text:x.x})])));
+  app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter");
 }
 
 /* ---------- screens ---------- */
 function nameBox(){
-  const inp=el("input",{type:"text",id:"nm",autocomplete:"off",maxLength:20,value:myName,placeholder:"Your name"});
+  const inp=el("input",{type:"text",id:"nm",autocomplete:"off",maxLength:20,value:myName,placeholder:"Your real name"});
   inp.addEventListener("input",()=>{myName=inp.value;store.set("adml-name",clean(myName));if(client)pushMe();refresh()});
-  return el("div",{cls:"blank"},[el("label",{for:"nm",text:"YOUR NAME"}),inp]);
+  return el("div",{cls:"blank"},[el("label",{for:"nm"},[document.createTextNode("YOUR NAME"),el("span",{cls:"hint",text:"Use your real name so everyone knows whose phone is whose"})]),inp]);
 }
+function needName(){if(!clean(myName)){const n=$("nm");if(n){n.focus();const h=n.parentElement.querySelector(".hint");h.textContent="Put your real name in first";h.style.color="var(--bad)";h.style.fontWeight="700";n.parentElement.scrollIntoView({block:"center"})}return true}return false}
 function renderHome(){
-  const ci=el("input",{type:"text",id:"code",cls:"code",autocomplete:"off",autocapitalize:"characters",maxLength:4,placeholder:"ABCD"});
-  const jb=el("button",{cls:"go",text:"Join",on:{click:()=>{if(!clean(myName)){$("nm").focus();return}joinRoom(ci.value)}}});
+  const ci=el("input",{type:"text",id:"code",cls:"code",autocomplete:"off",autocapitalize:"characters",maxLength:8,placeholder:"ABCD"});
+  const cm=el("div",{cls:"msg err"});
+  ci.addEventListener("input",()=>{const v=ci.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);if(ci.value!==v)ci.value=v;cm.textContent=""});
+  const jb=el("button",{cls:"go",text:"Join",on:{click:()=>{if(needName())return;const v=ci.value.toUpperCase().replace(/[^A-Z]/g,"");if(v.length!==4){cm.textContent="The code is 4 letters. Check the chat.";ci.focus();return}joinRoom(v)}}});
   ci.addEventListener("keydown",e=>{if(e.key==="Enter")jb.click()});
-  app.replaceChildren(el("h2",{text:"Let's play"}),nameBox(),
-    el("div",{cls:"blank"},[el("label",{for:"code"},[document.createTextNode("ROOM CODE"),el("span",{cls:"hint",text:"Get it from whoever's hosting"})]),ci]),
+  app.replaceChildren(el("h2",{text:"Let's play"}),
+    el("p",{cls:"note",text:"Use your real name, the same one every time. That's how the game knows who's who, and how you get back in if your phone drops. Just put the same name and room code in again."}),
+    nameBox(),
+    el("div",{cls:"blank"},[el("label",{for:"code"},[document.createTextNode("ROOM CODE"),el("span",{cls:"hint",text:"Get it from whoever's hosting"})]),ci,cm]),
     el("div",{cls:"row"},[jb]),
-    el("p",{cls:"mute",style:"margin-top:22px",text:"Hosting? Make a room and send the code in the chat."}),
-    el("div",{cls:"row"},[el("button",{text:"Host a game",on:{click:()=>{if(!clean(myName)){$("nm").focus();return}hostNewRoom()}}}),el("button",{text:"One phone, pass it around",on:{click:()=>{mode="solo";solo={s:0,i:0,w:[],ph:"pick",skip:-1};render(true)}}})]));
-  const h=store.get("adml-host");if(h)app.append(el("p",{cls:"mute",style:"margin-top:14px"},[document.createTextNode("Were you hosting room "+h+"? "),el("button",{text:"Go back to it",on:{click:()=>{if(!clean(myName)){$("nm").focus();return}joinRoom(h)}}})]));
+    el("p",{cls:"mute",style:"margin-top:22px",text:"Hosting? Make a room and send the code in the chat. Up to 10 people."}),
+    el("div",{cls:"row"},[el("button",{text:"Host a game",on:{click:()=>{if(needName())return;hostNewRoom()}}}),el("button",{text:"One phone, pass it around",on:{click:()=>{mode="solo";solo={s:0,i:0,w:[],ph:"pick",skip:-1,k:rid()};render(true)}}})]));
+  const nb=nightBtn();if(nb)app.append(el("div",{cls:"row"},[nb]));
+  let last=null;try{last=JSON.parse(store.get("adml-room")||"null")}catch(e){}
+  if(last&&last.c)app.append(el("p",{cls:"mute",style:"margin-top:14px"},[document.createTextNode("Got kicked out of room "+last.c+"? "),el("button",{text:"Rejoin "+last.c,on:{click:()=>{if(needName())return;joinRoom(last.c)}}})]));
 }
 function renderSolo(){
   if(solo.ph==="pick"){
-    app.replaceChildren(el("h2",{text:"Pick a story"}),el("p",{cls:"mute",text:"Only the title shows. Pass the phone and each person fills the next blank."}),
+    app.replaceChildren(el("h2",{text:"Pick a story"}),el("p",{cls:"mute",text:"Only the title shows. Pass the phone around and each person fills in the next blank."}),
       storyPicker(solo.s,[],i=>{solo.s=i;render(true)}),
-      el("div",{cls:"row"},[el("button",{text:"Back",on:{click:()=>{mode="home";render(true)}}}),el("button",{cls:"go",text:"Start",on:{click:()=>{solo.ph="fill";solo.i=0;solo.w=[];render(true)}}})]));
+      el("div",{cls:"row"},[el("button",{text:"Back",on:{click:()=>{mode="home";render(true)}}}),el("button",{cls:"go",text:"Start",on:{click:()=>{solo.ph="fill";solo.i=0;solo.w=[];solo.k=rid();render(true)}}})]));
     return;
   }
   if(solo.ph==="fill"){
     const bl=CS[solo.s].blanks;
-    const f=blankField(bl[solo.i],"solo-in",solo.w[solo.i],null);f.classList.add("big");
-    const next=()=>{const r=f.validate();if(r&&r[0]==="err")return f.inp.focus();if(r&&solo.skip!==solo.i){solo.skip=solo.i;f.querySelector(".msg").textContent=r[1]+". Tap again to keep it.";return}solo.skip=-1;solo.w[solo.i]=clean(f.inp.value);if(solo.i<bl.length-1){solo.i++;render(true)}else{solo.ph="reveal";playOverlay([],()=>{animNext=true;render(true)})}};
+    const f=blankField(bl[solo.i],"solo-in",solo.w[solo.i],null,solo.k+":"+solo.i);f.classList.add("big");
+    const next=()=>{const r=f.validate();if(r&&r[0]==="err")return f.inp.focus();if(r&&solo.skip!==solo.i){solo.skip=solo.i;f.querySelector(".msg").textContent=r[1]+". Tap again to keep it.";return}solo.skip=-1;solo.w[solo.i]=clean(f.inp.value);if(solo.i<bl.length-1){solo.i++;render(true)}else{solo.ph="reveal";playOverlay([],"",()=>{animNext=true;render(true)})}};
     f.inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();next()}});
     solo.st=Date.now();solo.cur=f;
     app.replaceChildren(timerEl("This word"),el("span",{cls:"tag",text:"Blank "+(solo.i+1)+" of "+bl.length}),el("div",{cls:"prog"},[el("i",{style:"width:"+Math.round(solo.i/bl.length*100)+"%"})]),f,
       el("div",{cls:"row"},[el("button",{text:"Back",disabled:solo.i===0,on:{click:()=>{solo.w[solo.i]=clean(f.inp.value);solo.i--;render(true)}}}),el("button",{cls:"go",text:solo.i<bl.length-1?"Next, pass it on":"Reveal",on:{click:next}})]));
     setTimeout(()=>f.inp.focus(),30);return;
   }
-  const a=animNext;animNext=false;
+  const a=animNext;animNext=false;saveStory(solo.k,solo.s,solo.w,"");
   app.replaceChildren(el("h2",{text:STORIES[solo.s].t}),storyNode(solo.s,solo.w,null,a),
-    el("div",{cls:"row"},[copyBtn(solo.s,solo.w),el("button",{cls:"go",text:"Another one",on:{click:()=>{solo={s:(solo.s+1)%STORIES.length,i:0,w:[],ph:"pick",skip:-1};render(true)}}})]));
+    el("div",{cls:"row"},[copyBtn(solo.s,solo.w),nightBtn(),el("button",{cls:"go",text:"Another one",on:{click:()=>{solo={s:(solo.s+1)%STORIES.length,i:0,w:[],ph:"pick",skip:-1,k:rid()};render(true)}}})]));
 }
 function pplList(){return el("ul",{cls:"ppl",id:"ppl"})}
 function fillPpl(){
   const ul=$("ppl");if(!ul||!game)return;
   let list;
-  if(game.ph==="fill"&&game.as){list=Object.keys(game.as).map(id=>({id,n:clean(game.names[id]),done:isHost?doneOf(id):(game.done||[]).includes(id)}))}
-  else if(isHost){list=active().map(p=>({id:p.id,n:p.n,out:sitOut.includes(p.id)}));for(const id in players)if(players[id].bad)list.push({id,n:players[id].n,out:true})}
-  else list=[];
+  if(game.ph==="fill"&&game.as){list=Object.keys(game.as).map(id=>({id,n:clean(game.names[id]),done:isHost||id===pid?doneOf(id):(game.done||[]).includes(id)}))}
+  else if(isHost){const pl=playing().map(p=>p.id);list=active().map(p=>({id:p.id,n:p.n,out:!pl.includes(p.id)}));for(const id in players)if(players[id].bad)list.push({id,n:players[id].n,out:true})}
+  else list=(game.lobby||[]).map(n=>({id:n===clean(myName)?pid:n,n:clean(n)}));
   ul.replaceChildren(...list.map(p=>{const li=el("li",{cls:p.done?"done":(p.out?"out":"")});
     if(isHost&&game.ph==="lobby"&&p.id!==pid&&!(players[p.id]&&players[p.id].bad))li.append(el("button",{type:"button",text:p.n,title:"Tap to sit them out",on:{click:()=>{sitOut=sitOut.includes(p.id)?sitOut.filter(x=>x!==p.id):sitOut.concat(p.id);fillPpl()}}}));
     else li.textContent=p.n+(p.id===pid?" (you)":"");return li}));
+  const gi=$("ginfo");if(gi)gi.textContent=game.info?game.info+" so far.":"";
   const c=$("count");
   if(c){if(game.ph==="fill"&&game.as){const ids=Object.keys(game.as);const d=list.filter(p=>p.done).length;c.textContent=d+" of "+ids.length+" submitted";const bar=$("bar");if(bar)bar.style.width=Math.round(d/Math.max(ids.length,1)*100)+"%"}
-  else if(isHost){const n=active().filter(p=>!sitOut.includes(p.id)).length,b=CS[pick].blanks.length;c.textContent=n+(n===1?" player":" players")+" ready. "+(n&&b%n===0?b/n+" words each.":n?"Words won't split evenly with "+n+", some get one extra.":"")+" Tap a name to sit them out."}}
-  const sb=$("deal");if(sb)sb.disabled=!active().filter(p=>!sitOut.includes(p.id)).length;
+  else if(isHost){const n=playing().length,b=CS[pick].blanks.length,per=n?Math.floor(b/n):0,rest=n?b-per*n:0,over=active().filter(p=>!sitOut.includes(p.id)).length>MAX;
+    c.textContent=n+(n===1?" player":" players")+". "+(n?per+" words each"+(rest?", plus "+rest+" filled in by the house.":"."):"")+(over?" Max is 10, extras sit out.":"")+" Tap a name to sit them out."}}
+  const sb=$("deal");if(sb)sb.disabled=!playing().length;
 }
 function renderLive(){
-  if(oldVersion||(game&&game.v!==VERSION)){app.replaceChildren(el("h2",{text:"Different version"}),el("p",{text:"Your copy of the game doesn't match the host's. Ask them to send the file again so you're on the same one."}),el("div",{cls:"row"},[el("button",{text:"Back",on:{click:()=>location.reload()}})]));return}
+  if(oldVersion||(game&&game.v!==VERSION)){app.replaceChildren(el("h2",{text:"Different version"}),el("p",{text:"Your copy doesn't match the host's. Close this and open the link again so you're on the same one."}),el("div",{cls:"row"},[el("button",{text:"Reload",on:{click:()=>location.reload()}})]));return}
   if(!game){
-    app.replaceChildren(el("h2",{text:joinFail?"Hmm":"Joining room "+code+"..."}),el("p",{text:joinFail||"Looking for the host."}),el("div",{cls:"row"},[el("button",{text:"Back",on:{click:()=>location.reload()}})]));return;
+    app.replaceChildren(el("h2",{text:joinFail?"Hmm":"Joining room "+code+"..."}),el("p",{text:joinFail||"Looking for the host."}),el("div",{cls:"row"},[el("button",{text:"Back",on:{click:()=>{store.set("adml-room","");location.reload()}}})].concat(joinFail?[el("button",{cls:"go",text:"Try again",on:{click:()=>joinRoom(code)}})]:[])));return;
   }
   const hostName=clean(game.names&&game.names[game.h])||"the host";
   const mine=game.as&&game.as[pid];
+  if(hostGone()){app.replaceChildren(el("h2",{text:"The host's phone dropped"}),el("p",{text:"Haven't heard from "+hostName+" in a bit. Give them a minute, or take over hosting so the game keeps going."}),el("div",{cls:"row"},[el("button",{cls:"go",text:"I'll host",on:{click:takeOver}})]));return}
   if(game.ph==="lobby"){
     if(isHost){
-      app.replaceChildren(el("span",{cls:"tag",text:"You're hosting"}),el("div",{cls:"bigcode",text:code}),el("p",{cls:"mute",text:"Send this code in the chat. Everyone opens the file, types their name and this code."}),
+      app.replaceChildren(el("span",{cls:"tag",text:"You're hosting"}),el("div",{cls:"bigcode",text:code}),el("p",{cls:"mute",text:"Send this code in the chat. Everyone opens the link, puts in their real name and this code."}),
         el("p",{cls:"mute",id:"count"}),pplList(),
         el("h2",{style:"margin-top:22px",text:"Pick a story"}),el("p",{cls:"mute",text:"Only you see the title. Faded ones you've already played."}),
-        storyPicker(pick,used,i=>{pick=i;render(true)}),
-        el("div",{cls:"row"},[el("button",{cls:"go",id:"deal",text:"Deal the blanks",on:{click:hostDeal}})]));
-    }else app.replaceChildren(el("span",{cls:"tag",text:"Room "+code}),el("h2",{text:"You're in"}),el("p",{text:"Waiting for the host to deal the blanks. Don't close this."}),nameBox());
+        storyPicker(pick,used,i=>{pick=i;syncLobby();render(true)}),
+        el("div",{cls:"row"},[el("button",{cls:"go",id:"deal",text:"Deal the blanks",on:{click:hostDeal}}),nightBtn()]));
+    }else app.replaceChildren(el("h2",{text:"You're in"}),el("p",{text:"Waiting for the host to deal the blanks. Don't close this. If you get kicked out, come back with the same name and code."}),el("p",{cls:"mute",id:"ginfo"}),pplList(),nameBox(),el("div",{cls:"row"},[nightBtn()]));
     fillPpl();return;
   }
   if(game.ph==="fill"){
     app.replaceChildren(el("span",{cls:"tag",text:isHost?STORIES[game.s].t:"Story is a secret"}),el("div",{cls:"prog"},[el("i",{id:"bar",style:"width:0%"})]));
     if(mine&&mine.length){
-      if(me.d){if(isHost&&game.dl)app.append(timerEl("Auto reveal in"));app.append(el("h2",{text:netOn?"Sent":"Saved"}),el("p",{text:!netOn?"Your signal dropped. Your words are saved and will send by themselves when it's back.":isHost?"Waiting on everyone else. It'll reveal by itself when the last one's in.":"Your words went to "+hostName+". It reveals for everyone once the last person submits."}),el("div",{cls:"row"},[el("button",{text:"Change my words",on:{click:()=>{me.d=false;pushMe(true);render(true)}}})]))}
+      if(me.d){if(isHost&&game.dl)app.append(timerEl("Auto reveal in"));app.append(el("h2",{text:me.to?"Time's up":netOn?"Sent":"Saved"}),el("p",{text:me.to?"Sent whatever you had. Anything blank gets filled in for you.":!netOn?"Your signal dropped. Your words are saved and will send by themselves when it's back.":isHost?"Waiting on everyone else. It reveals by itself when the last one's in.":"Your words went to "+hostName+". It reveals for everyone once the last person submits."}),me.to?null:el("div",{cls:"row"},[el("button",{text:"Change my words",on:{click:()=>{me.d=false;pushMe(true);render(true)}}})]))}
       else{
         app.append(timerEl("Time left"),el("h2",{text:"Your blanks"}),el("p",{cls:"mute",text:"1:30 per word. When time's up, whatever you've typed gets sent."}));
         const names=Object.values(game.names||{}).map(clean).filter(Boolean),bl=CS[game.s].blanks,fields=[];
-        mine.forEach(ix=>{const f=blankField(bl[ix],"b"+ix,me.a[ix],names,v=>{me.a[ix]=v;pushMe()});fields.push(f);app.append(f)});
+        mine.forEach(ix=>{const f=blankField(bl[ix],"b"+ix,me.a[ix],names,game.r+":"+ix,v=>{me.a[ix]=v;pushMe()});fields.push(f);app.append(f)});
         let warned=false;
         const sb=el("button",{cls:"go",text:"Submit",on:{click:()=>{
           let err=null,warn=null;for(const f of fields){const r=f.validate();if(r&&r[0]==="err"&&!err)err=f;if(r&&r[0]==="warn"&&!warn)warn=f}
@@ -397,27 +503,34 @@ function renderLive(){
         }}});
         app.append(el("div",{cls:"row"},[sb]));
       }
-    }else{if(isHost&&game.dl)app.append(timerEl("Auto reveal in"));app.append(el("h2",{text:"Sitting this one out"}),el("p",{text:"You joined late or got skipped. You're in on the next round."}))}
+    }else if(Object.values(game.names||{}).some(n=>clean(n).toLowerCase()===clean(myName).toLowerCase())){app.append(el("h2",{text:"Getting your spot back..."}),el("p",{text:"Hang on a sec, the host's phone is handing your blanks back to you."}))}
+    else{if(isHost&&game.dl)app.append(timerEl("Auto reveal in"));app.append(el("h2",{text:"Sitting this one out"}),el("p",{text:"You joined late or got skipped. You're in on the next round."}))}
     app.append(el("p",{cls:"mute",id:"count",style:"margin-top:18px"}),pplList());
-    if(isHost)app.append(el("div",{cls:"row"},[el("button",{text:"Cancel round",on:{click:hostLobby}}),el("button",{cls:"go",text:"Reveal now",on:{click:hostReveal}})]),el("p",{cls:"mute",text:"Reveal now is for when someone's taking forever. Their empty blanks show as ???."}));
+    if(isHost)app.append(el("div",{cls:"row"},[(()=>{let arm=0;const b=el("button",{text:"Cancel round",on:{click:()=>{if(Date.now()-arm>3000){arm=Date.now();b.textContent="Tap again to wipe this round";setTimeout(()=>{b.textContent="Cancel round"},3000);return}hostLobby()}}});return b})(),el("button",{cls:"go",text:"Reveal now",on:{click:hostReveal}})]),el("p",{cls:"mute",text:"Reveal now is for when someone's taking forever. Their empty blanks show as ???."}));
     fillPpl();return;
   }
   const a=animNext;animNext=false;const w=Array.isArray(game.w)?game.w.map(clean):[],by=Array.isArray(game.by)?game.by.map(clean):null;
-  app.replaceChildren(el("h2",{text:STORIES[game.s].t}),storyNode(game.s,w,by,a),
-    el("div",{cls:"row"},[copyBtn(game.s,w)].concat(isHost?[el("button",{cls:"go",text:"Play again",on:{click:hostLobby}})]:[])));
+  const rn=game.reader&&game.names?clean(game.names[game.reader]):"";
+  saveStory(game.r,game.s,w,rn);
+  const st=storyNode(game.s,w,by,a);if(showWho)st.classList.add("who");
+  const wb=el("button",{text:showWho?"Hide who wrote what":"Who wrote what?",on:{click:()=>{showWho=!showWho;st.classList.toggle("who",showWho);wb.textContent=showWho?"Hide who wrote what":"Who wrote what?"}}});
+  app.replaceChildren(
+    rn?el("div",{cls:"reader"},game.reader===pid?[el("b",{text:"You're the reader!"}),document.createTextNode("Read this one out loud to everyone.")]:[document.createTextNode("Reader"),el("b",{text:rn})]):null,
+    el("h2",{text:STORIES[game.s].t}),st,
+    el("div",{cls:"row"},[wb,copyBtn(game.s,w),nightBtn()].concat(isHost?[el("button",{cls:"go",text:"Play again",on:{click:hostLobby}})]:[])));
   if(!isHost)app.append(el("p",{cls:"mute",style:"margin-top:14px",text:"Stay on this page. When "+hostName+" starts the next one it'll show up here."}));
 }
-function key(){return mode+"|"+(solo?solo.ph+solo.i:"")+"|"+(game?game.r+game.ph+(game.as&&game.as[pid]?"m":""):"")+"|"+me.d+"|"+joinFail+"|"+oldVersion}
-function render(force){if(overlayOn)return;const k=key();if(!force&&k===lastKey)return refresh();if(k!==lastKey){app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter")}lastKey=k;if(mode==="solo")renderSolo();else if(mode==="live")renderLive();else renderHome()}
+function key(){return (hostGone()?"gone|":"")+mode+"|"+(solo?solo.ph+solo.i:"")+"|"+(game?game.r+game.ph+(game.as&&game.as[pid]?"m":""):"")+"|"+me.d+"|"+joinFail+"|"+oldVersion}
+function render(force){badge();if(overlayOn)return;if(nightOpen){if(!force)return;nightOpen=false}const k=key();if(!force&&k===lastKey)return refresh();if(k!==lastKey){app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter");app.style.pointerEvents="none";setTimeout(()=>{app.style.pointerEvents=""},400)}lastKey=k;if(mode==="solo")renderSolo();else if(mode==="live")renderLive();else renderHome()}
 function refresh(){if(mode==="live")fillPpl()}
-function timerEl(label){return el("div",{cls:"timer",id:"timer"},[el("span",{text:label}),el("b",{id:"tleft",text:fmt(PER*1000)})])}
+function timerEl(label){return el("div",{cls:"timer",id:"timer"},[el("span",{text:label+(code&&mode==="live"?" · Room "+code:"")}),el("b",{id:"tleft",text:fmt(PER*1000)})])}
 function fmt(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
 function showT(ms){const b=$("tleft"),box=$("timer");if(!b)return;b.textContent=fmt(ms);box.classList.toggle("low",ms<=15000)}
 setInterval(()=>{
   if(overlayOn)return;const now=Date.now();
   if(mode==="solo"&&solo&&solo.ph==="fill"&&solo.st){
     const left=solo.st+PER*1000-now;showT(left);
-    if(left<=0){solo.st=0;solo.w[solo.i]=clean(solo.cur.inp.value)||"???";if(solo.i<CS[solo.s].blanks.length-1){solo.i++;render(true)}else{solo.ph="reveal";playOverlay([],()=>{animNext=true;render(true)})}}
+    if(left<=0){solo.st=0;solo.w[solo.i]=clean(solo.cur.inp.value)||"???";if(solo.i<CS[solo.s].blanks.length-1){solo.i++;render(true)}else{solo.ph="reveal";playOverlay([],"",()=>{animNext=true;render(true)})}}
     return;
   }
   if(mode!=="live"||!game||game.ph!=="fill")return;
@@ -425,13 +538,14 @@ setInterval(()=>{
   if(mine&&mine.length&&!me.d&&me.r===game.r){
     if(!me.st){me.st=now;pushMe()}
     const left=me.st+mine.length*PER*1000-now;showT(left);
-    if(left<=0){me.d=true;pushMe(true);if(isHost)hostCheck();render(true)}
+    if(left<=0){const bl=CS[game.s].blanks,nm=Object.values(game.names||{}).map(clean);for(const ix of mine){const r=check(bl[ix].t,me.a[ix],nm);if(r&&r[0]==="err")me.a[ix]=clean(me.a[ix])?houseWord(bl[ix],nm):""}me.d=true;me.to=true;pushMe(true);if(isHost)hostCheck();render(true)}
   }else if(isHost&&game.dl)showT(game.dl-now);
-  if(isHost&&game.dl&&now>game.dl&&!revealT&&game.ph==="fill")hostReveal();
+  if(isHost&&game.dl&&now>game.dl&&!revealT&&game.ph==="fill"&&client&&client.connected&&now-connectedAt>10000)hostReveal();
 },500);
 if(location.protocol==="https:"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 setNet(false,typeof mqtt==="undefined"?"Offline, one-phone mode only":"Not connected");
-render(true);
+let last=null;try{last=JSON.parse(store.get("adml-room")||"null")}catch(e){}
+if(last&&last.c&&Date.now()-(last.t||0)<45*60e3&&clean(myName)&&typeof mqtt!=="undefined")joinRoom(last.c);else render(true);
 }
 </script>
 </body>
