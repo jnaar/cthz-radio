@@ -1,5 +1,5 @@
 {
- "date": null,
+ "date": "2026-12-23T05:00:00.000Z",
  "people": {
   "chloe": {
    "who": "chloe",
@@ -123,5 +123,13 @@
    "updatedAt": 1796366982342
   }
  },
- "draw": null
+ "draw": {
+  "at": 1796401317055,
+  "pairs": {
+   "tahseen": "o1iR5hZWWAex+b8J004Mxp9UKiwPlewTzqgIKwVHX6OwN8lpK4LzNV2IlVcqWO1JPOCCdxqg+Q5jmM264R9Vv4DTRPjKR4Hn+aFCQkipPGmFB3Yqbk8oD8qQNy/ViN16IT/HXsg9HcpOvTp54h+Mp1qLnsBxw9tEsP2e9CRrjNoYNg9RJv6EFRghs4Z1cXf1mqvh06ALezBFFk+byF2ebKNPBJwyC73px1+0DHKWu5AeZW8jM3/eBkrIRuSSL5Wh/VELFP8lQrUimRtmcvywO6d7Vsa0fon8k2WaLailgV4Mqbg1iELH1dHs9S0oXbwea+RnpZWBkqgTLiE/s2+hFg==",
+   "sadika": "FY7bm+r8Cmd8KSIlO68LOt2Bty4i3E+7bL+dSTAOO+ro+uyt+VCVMkzqW42rcIhTpps1y1MeIvFFPFjOuX/4X0geI1xreqDcqa4bUBOynyjEs+sVFYiPydwrUwjUwoO8v5/doZj3PhJY6jIY0DggKpBhTGzwylnOVwRXMh89/KpRaRwNxF0cTfelwohITgBg2V0RSxDO2jsRVdiNyU8E9m/le6PiYxTVqZ2tj6kWZEcMDrAqrgy8AKojEOKgMfPKT/t8+81hMmOiUyhz7iTqAliVNGzDyGv3wqrcvJwdUisw8ZQHZoQoUQH3xwneh2O+aJsW6fB/cC6NCES1PgsVIA==",
+   "chloe": "Zp5CijS9q/XbqVNeb/RepBsS7hT7CbwvoQUCNH5aF0CwxLiXpMvv9Z3F1mWbawkaKPMo+k5fIu0CvIW5Z8NRpLoitLzCHI0GDw9maxgXzuyvvvv5M/RGpszzoQKDG345yZlZIZF1ziS2ZbAKcE2OLt8fAA873xkJgnXzDEA55qbfVL/GvKBu1hjANH4GZOI4NVFFEY8pVvVo56ZS6HnTbuFhcq8VFjmCiDflOD0TS4tQuUg7A8Bjkk3kWZE+s4biFNUiFjT+voMmaPZhSRPf0wvVRUVc/e1q/r+Z2UMn/Nk7e6kbW7Zn1pVZZ5RY4n7eLgTuHjLibNxlhBZylIsriQ==",
+   "sukhman": "fWP8UDkJ55DIRWOMmU+rGXP7mSsvlIwpcX9kan9DV6T44m/TfSjx4qX+24OyAeszWu3kEFDzqdF88YBZqbal6oozD4GnsqtSuoSkpqIQ5Je+aesBj71JGO/kemJuWPxuYC/Ys9vlw/q4cpPcCAGgsjlwU0CZKvExWMa9VibtY+ZxxVH5kqtvz7hPs6YVVXjQLRTHlX6ewPCHDZsaXeEtUnSlOShZmhoiHO6E3heWCZNu1/+L09fCjeoH+MsYsEZsNBhv/pHXsQGN8050YYS1l481mnm37x32ACTokqgEDENIsPsNbcb5Yqv088Y32bmOsI8sL9v8nBht3BDyTCfhkQ=="
+  }
+ }
 }
